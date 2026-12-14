@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { ARTICLES, CATCH, MANDALA_BRIDGE, MANDALA_SCENES, OPEN_FOR, PILLARS, PRICE, SCOPE_LINE, STATUS } from "../content";
 import { ConsultCta } from "../components/ConsultCta";
 import { SafetyNote } from "../components/SafetyNote";
+import { AmssMcpIntro } from "../components/AmssMcpIntro";
 
 export function Services({ scrollTo }: { scrollTo?: string }) {
   useEffect(() => {
@@ -95,6 +96,8 @@ export function Services({ scrollTo }: { scrollTo?: string }) {
           </article>
         ))}
       </div>
+
+      <AmssMcpIntro />
 
       <section className="wrap articles">
         <h2>定款に掲げる予定の三つの柱</h2>
