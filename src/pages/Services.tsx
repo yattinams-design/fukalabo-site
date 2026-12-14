@@ -1,0 +1,118 @@
+import { useEffect } from "react";
+import { ARTICLES, CATCH, MANDALA_BRIDGE, MANDALA_SCENES, OPEN_FOR, PILLARS, PRICE, SCOPE_LINE, STATUS } from "../content";
+import { ConsultCta } from "../components/ConsultCta";
+import { SafetyNote } from "../components/SafetyNote";
+
+export function Services({ scrollTo }: { scrollTo?: string }) {
+  useEffect(() => {
+    if (!scrollTo) return;
+    document.getElementById(scrollTo)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [scrollTo]);
+
+  return (
+    <div className="page">
+      <header className="page-hero wrap">
+        <p className="eyebrow">四つの取り組みと、二つのビジョン</p>
+        <h1>事業内容</h1>
+        <p className="lead">
+          「{CATCH}」。ご案内する取り組みは、定款に掲げる予定の事業です。料金は{PRICE}。会社は{STATUS}で、{OPEN_FOR}です。
+        </p>
+      </header>
+
+      <section className="wrap vision-block" id="vision" data-testid="vision-section">
+        <h2>フカラボが大切にしているビジョン</h2>
+        <div className="vision-grid">
+          <article className="vision-card">
+            <h3>小さい子どもからの基礎教育</h3>
+            <p>
+              企業向けの支援とあわせて、「小さい子どもから現場の大人まで、誰もが自分の AI エージェントを安心して使いこなせる基礎教育」を柱にしています。次世代向けの AI リテラシーと、学びの土台づくりです。専門用語を覚える前に、何が得意か、どこは人が決めるかを、日常のたとえでお伝えします。
+            </p>
+            <p>準備を進めているいまは、教材と学びの場を、ご相談に合わせて一緒に設計します。</p>
+          </article>
+          <article className="vision-card">
+            <h3>マンダラアートで AI と並走できる仕組み</h3>
+            <p>
+              目標や課題を、9マスのマンダラアートで見えるようにします。真ん中に大切にしたいこと、周りにそのための一歩を置きます。子どもも大人も、AI エージェントと並んで、一つずつ進めていけます。
+            </p>
+            <p className="bridge">{MANDALA_BRIDGE}</p>
+          </article>
+        </div>
+        <h3 className="scene-heading">同じ9マスを使う三つの場面</h3>
+        <div className="scene-grid">
+          {MANDALA_SCENES.map((scene) => (
+            <article key={scene.title} className="scene-card">
+              <h3>{scene.title}</h3>
+              <p>{scene.text}</p>
+            </article>
+          ))}
+        </div>
+        <p className="bridge-banner">
+          {MANDALA_BRIDGE} 子ども向けの基礎教育にも、企業の新人教育にも、管理職や経営層の目標管理にも、同じ9マスを使います。
+        </p>
+        <p className="note">
+          企業のチームや業務の目標管理に使うときも、点数を自動で付ける仕組みではありません。日々の積み上げと振り返りを、同じ紙の上で納得しながら話すための道具です。スタジオに「マンダラ並走シート」の見本があります。
+        </p>
+      </section>
+
+      <div className="wrap pillar-list">
+        {PILLARS.map((pillar) => (
+          <article key={pillar.id} id={pillar.id} className="pillar">
+            <p className="index">{pillar.index}</p>
+            <h2>{pillar.title}</h2>
+            <p className="pillar-lead">{pillar.lead}</p>
+            {pillar.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            {pillar.id === "mcp" ? (
+              <>
+                <div className="status-grid">
+                  <div>
+                    <p>
+                      <span>提供中</span>
+                      専用受付窓口（Amss MCP）の本体
+                    </p>
+                    <ul className="plain-list">
+                      <li>窓口自身の社外通信は 0 回です。</li>
+                      <li>封印つき記録帳を備えています。改ざんを検知する仕組みであり、書き換え自体を物理的に防ぐものではありません。</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p>
+                      <span className="trial">試作検証中</span>
+                      自動遮断防壁（反撃なし）
+                    </p>
+                    <ul className="plain-list">
+                      <li>怪しい動きの自動ブレーキです。読む仕事は続けられる考え方です。</li>
+                      <li>おとりで、すり替えに気づく検知です。</li>
+                      <li>相手へ攻め返すことはしません。</li>
+                    </ul>
+                  </div>
+                </div>
+                <SafetyNote extra={SCOPE_LINE} />
+              </>
+            ) : null}
+            {pillar.id === "trial" ? <SafetyNote extra={SCOPE_LINE} /> : null}
+          </article>
+        ))}
+      </div>
+
+      <section className="wrap articles">
+        <h2>定款に掲げる予定の三つの柱</h2>
+        <ol>
+          {ARTICLES.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ol>
+        <p>
+          基礎教育と教材、マンダラの並走は、研修・教材制作と AI アシスタントの企画開発として、定款に掲げる予定です。知財管理ライセンスは、自社で整えた仕組みや教材の使い方を、分かりやすい条件でお渡しする仕事です。詳細は、個別にご相談ください。
+        </p>
+        <p>
+          <a className="btn btn-ghost" href="#/why">
+            なぜ今、必要なのかを見る
+          </a>
+        </p>
+      </section>
+      <ConsultCta title="どの取り組みが合うか、一緒に考えます" />
+    </div>
+  );
+}

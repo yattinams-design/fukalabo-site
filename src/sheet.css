@@ -1,0 +1,200 @@
+.sheet {
+  width: 210mm;
+  height: 297mm;
+  box-sizing: border-box;
+  padding: 10mm 11mm 8mm;
+  background: #fffcf8;
+  color: #1a3144;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 2.8mm;
+  overflow: hidden;
+  border: 1px solid #e4dacb;
+  box-shadow: 0 16px 40px rgba(26, 49, 68, 0.12);
+}
+
+.sheet-kicker,
+.sheet-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: #55677a;
+}
+
+.sheet-foot {
+  margin-top: auto;
+}
+
+.sheet h1,
+.sheet .sheet-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.sheet-audience {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #3e5366;
+}
+
+.sheet-conclusion {
+  margin: 0;
+  background: #1a3144;
+  color: #faf7f2;
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.sheet-diagram {
+  height: 58mm;
+  border: 1px solid #e4dacb;
+  border-radius: 12px;
+  background: #fbf7f2;
+  padding: 4px 8px 6px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sheet.has-safety .sheet-diagram {
+  height: 50mm;
+}
+
+.sheet-diagram.is-mandala {
+  height: 78mm;
+}
+
+.sheet.has-safety .sheet-diagram.is-mandala {
+  height: 68mm;
+}
+
+.sheet-diagram svg {
+  width: 100%;
+  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: block;
+}
+
+.sheet-diagram text {
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+}
+
+.diagram-caption {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #3e5366;
+}
+
+.sheet-points {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2.6mm;
+}
+
+.sheet-point {
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 8px 7px;
+  box-shadow: inset 0 0 0 1px #e4dacb;
+  border-top: 3px solid #8f4d32;
+}
+
+.sheet-point h3 {
+  margin: 0 0 2px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.sheet-point p {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #3e5366;
+}
+
+.sheet-box {
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+.sheet-metaphor {
+  background: #f6e6dc;
+}
+
+.sheet-caution {
+  background: #f3efe7;
+  box-shadow: inset 0 0 0 1px #e4dacb;
+}
+
+.sheet-box h3 {
+  margin: 0 0 2px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.sheet-box p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.sheet .safety-note {
+  border: 1.5px solid #2c5c55;
+  background: #e4f0ed;
+  border-radius: 8px;
+  padding: 6px 8px;
+  margin-top: 0;
+}
+
+.sheet .safety-label {
+  margin: 0 0 2px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #2c5c55;
+}
+
+.sheet .safety-body,
+.sheet .safety-extra {
+  margin: 0;
+  color: #1a3144;
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.sheet .safety-extra {
+  margin-top: 4px;
+  color: #3e5366;
+}
+
+.sheet,
+.sheet * {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  .sheet {
+    box-shadow: none;
+    border: none;
+    width: 210mm;
+    height: 297mm;
+  }
+}

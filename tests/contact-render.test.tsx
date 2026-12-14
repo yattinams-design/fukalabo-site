@@ -1,0 +1,29 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Company } from "../src/pages/Company";
+import { Home } from "../src/pages/Home";
+import { Knowledge } from "../src/pages/Knowledge";
+import { Services } from "../src/pages/Services";
+import { Studio } from "../src/pages/Studio";
+
+test("お問い合わせ：正式窓口・メール作成ボタン・コピーがあり、仮表示がない", () => {
+  const html = renderToStaticMarkup(<Company />);
+  assert.ok(html.includes('data-testid="open-mail"'));
+  assert.ok(html.includes("メール作成画面を開く"));
+  assert.ok(html.includes('href="mailto:yattinams@gmail.com"'));
+  assert.ok(html.includes('data-testid="copy-address"'));
+  assert.ok(html.includes("お名前"));
+  assert.ok(html.includes("会社名・団体名（任意）"));
+  assert.ok(html.includes("送信」を押して完了です"));
+  for (const bad of ["お問い合わせ（準備中）", "送信されません", "窓口は、準備中", "窓口は準備中"]) assert.equal(html.includes(bad), false, bad);
+  const m = html.match(/href="(mailto:[^"]+)"[^>]*data-testid="open-mail"/);
+  assert.ok(m, "open-mail の href");
+  assert.ok(m![1].startsWith("mailto:yattinams@gmail.com?subject="));
+});
+
+test("全ページの描画に POC 表記がない", () => {
+  for (const el of [<Home />, <Services />, <Knowledge />, <Studio />, <Company />]) {
+    assert.equal(/poc/i.test(renderToStaticMarkup(el)), false);
+  }
+});
