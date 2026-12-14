@@ -1,5 +1,6 @@
 import { PRICE, SCOPE_LINE } from "../content";
 import { SafetyNote } from "./SafetyNote";
+import { McpBeforeAfterIllust } from "./McpBeforeAfterIllust";
 
 /**
  * 「Amss MCPとは」紹介（事業内容ページ）
@@ -25,6 +26,7 @@ export function AmssMcpIntro() {
         </p>
 
         <h3 className="mcp-intro-sub">使う前と、使ったあと</h3>
+        <McpBeforeAfterIllust />
         <div className="mcp-before-after">
           <div className="mcp-ba mcp-before">
             <p className="mcp-ba-label">使う前（よくある作りの一例）</p>
@@ -38,7 +40,7 @@ export function AmssMcpIntro() {
           <div className="mcp-ba mcp-after">
             <p className="mcp-ba-label">Amss MCP を使ったあと</p>
             <ul>
-              <li>AI は「承認待ち」に並べるだけ。外に見せる操作は、本人が許可したときだけ進みます。</li>
+              <li>AI は「承認待ち」に並べるだけ。外に見せる操作は、担当者が許可したときだけ進みます。</li>
               <li>誰が・いつ・何をしたかが記録に残り、あとから書き換えられても確かめられます。</li>
               <li>どの AI からでも、同じ入口・同じ決まりで動きます。</li>
             </ul>
@@ -51,12 +53,12 @@ export function AmssMcpIntro() {
           <li>
             <p className="mcp-point-title"><span className="mcp-num">1</span>許可制</p>
             <p>
-              資料を外に見せる操作は、AI が自分では決められません。AI は「承認待ち」に並べるだけで、本人が手元で許可したときだけ進みます。登録した資料は、最初はすべて本人だけが見られる状態です。
+              資料を外に見せる操作は、AI が自分では決められません。AI は「承認待ち」に並べるだけで、担当者が手元で許可したときだけ進みます。登録した資料は、最初はすべて、登録した人だけが見られる状態です。
             </p>
             <p className="mcp-status"><span>提供中</span></p>
           </li>
           <li>
-            <p className="mcp-point-title"><span className="mcp-num">2</span>記録が残る</p>
+            <p className="mcp-point-title"><span className="mcp-num">2</span>書き換えると分かる記録</p>
             <p>
               誰が・いつ・何をしたか、許可したか断ったかが記録帳に残ります。記録には前の行とつながる「封印」がついていて、あとから 1 文字でも書き換えられると、検査で分かります。
             </p>
@@ -75,7 +77,7 @@ export function AmssMcpIntro() {
         </ol>
 
         <ul className="mcp-honest">
-          <li>封印つきの記録は、書き換えに気づく（検知する）仕組みです。書き換え自体を物理的に防ぐものではありません。</li>
+          <li>書き換えると分かる記録は、書き換えに気づく（検知する）仕組みです。書き換え自体を物理的に防ぐものではありません。</li>
           <li>守りの確認は、受付窓口を通る操作についてです。AI 本体やほかのソフトの設定は、お客さま側の設定・運用ルールとあわせて整えます。</li>
         </ul>
         <SafetyNote extra={SCOPE_LINE} />

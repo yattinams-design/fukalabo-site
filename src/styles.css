@@ -584,3 +584,13 @@ h1 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: 0.01
   .mcp-next-actions .mcp-btn { width: 100%; }
 }
 .mcp-keep { display: inline-block; }
+
+/* 「Amss MCPとは」イメージ絵 */
+.mcp-illust-figure { margin: 8px 0 14px; }
+.mcp-illust { display: block; width: 100%; height: auto; }
+.mcp-illust-narrow { display: none; }
+.mcp-illust-figure .mcp-note { margin: 8px 0 0; }
+@media (max-width: 760px) {
+  .mcp-illust-wide { display: none; }
+  .mcp-illust-narrow { display: block; max-width: 420px; margin: 0 auto; }
+}
