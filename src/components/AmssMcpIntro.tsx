@@ -1,5 +1,4 @@
-import { PRICE, SCOPE_LINE } from "../content";
-import { SafetyNote } from "./SafetyNote";
+import { PRICE } from "../content";
 import { McpBeforeAfterIllust } from "./McpBeforeAfterIllust";
 
 /**
@@ -14,6 +13,7 @@ export function AmssMcpIntro() {
       <div className="mcp-intro-card">
         <p className="eyebrow">はじめての方へ</p>
         <h2 id="amss-mcp-about-title">Amss MCPとは</h2>
+        <p className="mcp-proto-note"><a className="mcp-demo-link" href="#/services/trial" data-testid="amss-mcp-demo-jump" onClick={(e) => { const t = document.getElementById("amss-mcp-next"); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "start" }); } }}>お試し実演でご確認いただけます。</a></p>
         <p className="mcp-intro-core">
           <span className="mcp-keep">AI が勝手に</span><span className="mcp-keep">動かないよう、</span><strong className="mcp-keep">許可した仕事だけ</strong><span className="mcp-keep">を、</span><strong className="mcp-keep">記録つき</strong><span className="mcp-keep">でやらせる</span><span className="mcp-keep">仕組みです。</span>
         </p>
@@ -27,27 +27,6 @@ export function AmssMcpIntro() {
 
         <h3 className="mcp-intro-sub">使う前と、使ったあと</h3>
         <McpBeforeAfterIllust />
-        <div className="mcp-before-after">
-          <div className="mcp-ba mcp-before">
-            <p className="mcp-ba-label">使う前（よくある作りの一例）</p>
-            <ul>
-              <li>AI が、資料を外に見せる操作まで、そのまま進められることがあります。</li>
-              <li>記録がない、または普通のファイルなので、あとから書き換えられても気づきにくいことがあります。</li>
-              <li>AI ごとに入口がばらばらで、守り方もそろいにくいことがあります。</li>
-            </ul>
-          </div>
-          <p className="mcp-ba-arrow" aria-hidden="true">→</p>
-          <div className="mcp-ba mcp-after">
-            <p className="mcp-ba-label">Amss MCP を使ったあと</p>
-            <ul>
-              <li>AI は「承認待ち」に並べるだけ。外に見せる操作は、担当者が許可したときだけ進みます。</li>
-              <li>誰が・いつ・何をしたかが記録に残り、あとから書き換えられても確かめられます。</li>
-              <li>どの AI からでも、同じ入口・同じ決まりで動きます。</li>
-            </ul>
-          </div>
-        </div>
-        <p className="mcp-note">※「使う前」は、よくある作りの一例です。すべての仕組みがこうだという意味ではありません。</p>
-
         <h3 className="mcp-intro-sub">安心のための三つのしくみ</h3>
         <ol className="mcp-points">
           <li>
@@ -65,24 +44,27 @@ export function AmssMcpIntro() {
             <p className="mcp-status"><span>提供中</span></p>
           </li>
           <li>
-            <p className="mcp-point-title"><span className="mcp-num">3</span>怪しい動きは止める</p>
+            <p className="mcp-point-title"><span className="mcp-num">3</span>許されていない頼みは断る</p>
             <p>
               許されていない頼みや、AI が自分で承認しようとする操作は、その場で断ります。断ったことも記録に残ります。
             </p>
-            <p className="mcp-status"><span>提供中</span> 許されていない頼みを断る</p>
-            <p className="mcp-status">
-              <span className="trial">試作検証中</span> 怪しい動きが続いたとき、危ない操作だけを自動で一時停止する自動ブレーキ（自動遮断防壁（反撃なし））
-            </p>
+            <p className="mcp-status"><span>提供中</span></p>
           </li>
         </ol>
+        <p className="mcp-dev-note"><span className="mcp-dev-label">開発中（試作検証中）</span>怪しい動きを自動で止める仕組み（自動ブレーキ）は、開発中です。</p>
 
         <ul className="mcp-honest">
           <li>書き換えると分かる記録は、書き換えに気づく（検知する）仕組みです。書き換え自体を物理的に防ぐものではありません。</li>
-          <li>守りの確認は、受付窓口を通る操作についてです。AI 本体やほかのソフトの設定は、お客さま側の設定・運用ルールとあわせて整えます。</li>
+          <li>守る対象は、受付窓口を通る操作です。AI本体やほかのソフトの設定は、お客さまの運用とあわせて整えます。</li>
+          <li>渡した内容をAIの学習に使うかどうかは、お使いのAIの設定や契約で決まります。Amss MCPは、AIに渡す資料を必要な分だけに絞ります。</li>
         </ul>
-        <SafetyNote extra={SCOPE_LINE} />
+        <aside className="safety-note" data-testid="safety-note">
+          <p className="safety-label">誤解しないための範囲</p>
+          <p className="safety-body">確かめるのは、受付窓口を通る操作についてです。窓口自身が社外と通信しないよう設計しています。AI 本体やほかのソフトの社外通信は、お客さま側の設定・運用ルール次第（MCP の外）です。</p>
+          <p className="safety-extra">専用受付窓口（Amss MCP）の本体は提供中です。書き換えると分かる記録を備えています。怪しい動きを自動で止める仕組みの自動ブレーキとおとり検知は、試作検証中です。</p>
+        </aside>
 
-        <div className="mcp-next">
+        <div className="mcp-next" id="amss-mcp-next">
           <h3 className="mcp-intro-sub">次の一歩</h3>
           <p>
             30 分のお試し実演で、記録を 1 文字書き換えると検査で分かる様子を、目の前でご覧いただけます。料金は{PRICE}。
