@@ -111,7 +111,7 @@ if (existsSync(PRIVATE_LIST)) {
   process.exit(1);
 }
 
-const ALLOWED_URL = /^https?:\/\/(www\.w3\.org\/|react\.dev\/)/;
+const ALLOWED_URL = /^https?:\/\/(www\.w3\.org\/|react\.dev\/|fukalabo-preview\.pages\.dev\/|fukalabo-en-preview\.pages\.dev\/)/;
 
 for (const file of [...sourceFiles, ...distFiles]) {
   const isDist = file.startsWith(distDir);

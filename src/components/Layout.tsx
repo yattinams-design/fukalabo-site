@@ -115,6 +115,9 @@ export function Layout({
                 {item.label}
               </a>
             ))}
+            <a href="https://fukalabo-en-preview.pages.dev/" lang="en" hrefLang="en">
+              English
+            </a>
           </div>
         </div>
         <p className="wrap copyright">© 2026 {COMPANY}</p>
