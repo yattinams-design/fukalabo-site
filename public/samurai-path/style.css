@@ -1,0 +1,118 @@
+/* 侍の道 ページ専用。色は既存HP（ネイビー×生成り）に合わせる */
+.sp-preview{margin:0;padding:10px 16px;background:#fff7e0;border-bottom:2px solid #b8923a;color:#1a3144;text-align:center;font-size:1rem;font-weight:700}
+.sp-menu summary{list-style:none;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;min-height:48px;min-width:88px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:var(--ink)}
+.sp-menu summary::-webkit-details-marker{display:none}
+.sp-menu[open] .sp-nav{display:flex}
+@media (min-width:981px){.sp-menu summary{display:none}.sp-menu .sp-nav,.site-nav.sp-nav{display:flex}}
+@media (max-width:980px){.sp-menu{position:relative}.sp-menu .sp-nav{display:none;position:absolute;right:-16px;top:60px;width:min(320px,calc(100vw - 32px));background:var(--paper-2);border:1px solid var(--line);border-radius:12px;flex-direction:column;align-items:stretch;padding:12px 16px 16px;box-shadow:var(--shadow);z-index:30}.sp-menu .sp-nav a{width:100%}}
+.sp-hero{background:var(--navy);color:#fff;padding:48px 0 44px;position:relative;overflow:hidden}
+.sp-hero .wrap{position:relative;z-index:1}
+.sp-kicker{display:inline-block;margin:0 0 14px;padding:6px 14px;border:1.5px solid #e7eef3;border-radius:999px;font-size:1rem;font-weight:700;color:#fff}
+.sp-hero h1{margin:0 0 8px;font-size:clamp(1.5rem,4vw,2rem);letter-spacing:.12em;color:#f0d9a6}
+.sp-hero .sp-catch{margin:0 0 18px;font-size:clamp(2rem,6.4vw,3.4rem);font-weight:700;line-height:1.35}
+.sp-hero .sp-motto{margin:0 0 14px;font-size:clamp(1.25rem,3.6vw,1.75rem);font-weight:700}
+.sp-hero .sp-lead{margin:0;font-size:1.125rem;color:#eef2f5;max-width:40em}
+.sp-ghost{position:absolute;right:-10px;bottom:-60px;font-size:260px;line-height:1;color:rgba(255,255,255,.06);font-weight:700;pointer-events:none}
+.sp-toc{padding:20px 0 0}
+.sp-toc ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sp-toc a{display:inline-flex;align-items:center;min-height:48px;padding:6px 14px;border:1.5px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);text-decoration:none;font-weight:700;font-size:1rem}
+.sp-sec{padding:44px 0}
+.sp-sec.alt{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sp-num{display:inline-block;margin:0 0 6px;color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:1rem}
+.sp-sec h2{margin:0 0 14px;font-size:clamp(1.5rem,4vw,2rem);line-height:1.4}
+.sp-sec h3{margin:28px 0 10px;font-size:1.25rem}
+.sp-sec p,.sp-sec li{font-size:1.0625rem}
+.sp-sec .lead{font-size:1.125rem}
+.sp-two{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.sp-fig{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.sp-fig img{display:block;margin:0 auto;width:100%;height:auto}
+.sp-fig.narrow img{max-width:320px}
+.sp-fig figcaption{margin-top:10px;color:var(--ink-soft);font-size:1rem}
+.sp-list{padding-left:1.3em;margin:12px 0}
+.sp-list li{margin:6px 0}
+.sp-strong{font-weight:700;color:var(--navy)}
+.sp-note{background:#fff;border-left:5px solid var(--accent);padding:14px 18px;border-radius:8px;margin:20px 0}
+.sp-grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:420px;margin:0 auto;padding:0;list-style:none}
+.sp-grid9 li{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border:2px solid var(--navy);border-radius:12px;font-weight:700;color:var(--navy);font-size:1.5rem;line-height:1.2}
+.sp-grid9 li small{font-size:1rem;font-weight:500;color:var(--ink-soft)}
+.sp-grid9 li.mid{background:var(--navy);color:#fff;font-size:1.25rem}
+.sp-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 8px;padding:0;list-style:none}
+.sp-cards li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.sp-cards .toku{display:flex;align-items:baseline;gap:8px;margin:0 0 4px;font-size:1.5rem;font-weight:700;color:var(--navy)}
+.sp-cards .hitokoto{margin:0 0 8px;font-weight:700;color:var(--accent)}
+.sp-cards dl{margin:0;font-size:1rem}
+.sp-cards dt{color:var(--ink-soft);font-size:1rem;margin-top:4px}
+.sp-cards dd{margin:0;font-weight:500}
+.sp-ex{color:var(--ink-soft);font-size:1rem}
+.sp-table{width:100%;border-collapse:collapse;background:#fff;margin:12px 0}
+.sp-table th,.sp-table td{border:1px solid var(--line);padding:12px;text-align:left;vertical-align:top;font-size:1.0625rem}
+.sp-table th{background:var(--navy);color:#fff}
+.sp-jobs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.sp-jobs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.sp-jobs p{margin:4px 0}
+.sp-sleep{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0;padding:0;list-style:none}
+.sp-sleep li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.sp-end{background:var(--navy);color:#fff;padding:48px 0;text-align:center}
+.sp-end p{font-size:1.25rem;margin:6px 0}
+.sp-end .q{margin-top:20px;font-size:clamp(1.5rem,4.5vw,2rem);font-weight:700;color:#f0d9a6}
+.sp-end a.sp-back{display:inline-flex;align-items:center;justify-content:center;min-height:56px;margin-top:24px;padding:10px 28px;border-radius:999px;background:#fff;color:var(--navy);font-weight:700;text-decoration:none;font-size:1.0625rem}
+.sp-foot-note{color:#b7c5d1;font-size:1rem}
+@media (max-width:900px){.sp-cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.sp-two{grid-template-columns:1fr}.sp-jobs,.sp-sleep{grid-template-columns:1fr}.sp-hero{padding:36px 0 34px}.sp-ghost{font-size:180px;bottom:-40px}.sp-sec{padding:36px 0}}
+@media (max-width:420px){.sp-cards{grid-template-columns:1fr}.sp-grid9 li{font-size:1.3rem}}
+
+/* 追記：文字16px以上、デスクトップのメニュー表示 */
+.sp-gold{color:#f0d9a6}
+.sp-end-note{font-size:1rem;color:#e7eef3}
+.logo small{font-size:1rem}
+.site-nav.sp-nav a{font-size:1rem}
+.copyright{font-size:1rem}
+.sp-hero .sp-kicker{line-height:1.5}
+
+.nw{white-space:nowrap}
+.sp-table th[scope="row"]{white-space:nowrap}
+.sp-br-m{display:none}
+@media (max-width:520px){.sp-br-m{display:inline}}
+@media (min-width:981px){.sp-menu summary{display:none !important}}
+
+/* メニューは JavaScript なしで常に表示し、狭い画面では折り返す */
+.site-nav.sp-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 14px}
+@media (max-width:980px){
+ .header-inner{flex-wrap:wrap;padding:8px 0}
+ .site-nav.sp-nav{position:static;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;width:100%;background:transparent;border:0;border-radius:0;box-shadow:none;padding:4px 0 0}
+ .site-nav.sp-nav a{width:auto}
+ .site-nav.sp-nav .nav-cta{margin-top:0}
+}
+.logo small{white-space:nowrap}
+.logo{flex-shrink:0}
+@media (min-width:981px){.site-nav.sp-nav{gap:4px 14px}.site-nav.sp-nav a{white-space:nowrap;padding:0 2px}.header-inner{gap:20px}}
+
+.sp-kicker .nw{white-space:nowrap}
+
+/* 直し：PCのメニューを1段に、スマホの徳カードを2列に、スマホ上部のメニューを小さく */
+@media (min-width:981px){.header-inner{gap:12px}.site-nav.sp-nav{gap:2px 8px;flex-wrap:wrap;justify-content:flex-end}.site-nav.sp-nav .nav-cta{padding:0 14px}}
+@media (min-width:1100px){.site-nav.sp-nav{flex-wrap:nowrap}}
+@media (max-width:420px){.sp-cards{grid-template-columns:repeat(2,1fr);gap:8px}.sp-cards li{padding:10px}.sp-cards .toku{font-size:1.35rem}}
+@media (max-width:980px){.site-nav.sp-nav{gap:0 10px}.site-nav.sp-nav a{padding:0 2px}}
+
+/* 追加の見た目（合言葉の添え書き・選択肢・問い合わせボタン） */
+.sp-hero .sp-motto{margin-bottom:4px}
+.sp-hero .sp-motto2{margin:0 0 14px;font-size:clamp(1.0625rem,2.8vw,1.375rem);font-weight:700;color:#f0d9a6}
+.sp-choices{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.sp-choices li{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border:2px solid #163044;border-radius:999px;background:#fff;color:#163044;font-size:1.0625rem;font-weight:700}
+.sp-end a.sp-cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;margin-top:24px;padding:10px 28px;border-radius:999px;background:#f0d9a6;color:#163044;font-weight:700;text-decoration:none;font-size:1.0625rem;border:2px solid #f0d9a6}
+.sp-end a.sp-back{margin-top:14px;background:transparent;color:#fff;border:2px solid #fff}
+
+
+/* 試作版への入口。ボタン56px、文字16px以上 */
+.sp-try{margin:26px 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:40em}
+.sp-try-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 32px;border-radius:999px;background:#f0d9a6;color:#163044;border:2px solid #f0d9a6;font-weight:700;font-size:1.125rem;text-decoration:none;line-height:1.4}
+.sp-try-btn:hover{background:#f7e6c2;border-color:#f7e6c2}
+.sp-try-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sp-try-note{margin:0;font-size:1rem;line-height:1.7;color:#eef2f5}
+.sp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sp-try-diff{margin:16px 0 0;padding:12px 18px;background:#f7f9fb;border-left:5px solid #1a3144;border-radius:8px;font-size:1rem;line-height:1.7;color:#1a3144}
+@media (max-width:520px){.sp-try{align-items:stretch}.sp-try-btn{width:100%;padding:10px 16px}}
+
+/* 目次から飛んだとき、上に固定されるメニューで章の見出しが隠れないようにする */
+@media (max-width:980px){main section[id],main section[id] h2{scroll-margin-top:250px}}

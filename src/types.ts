@@ -1,4 +1,4 @@
-export type PageId = "home" | "services" | "studio" | "knowledge" | "diary" | "company";
+export type PageId = "home" | "services" | "studio" | "knowledge" | "diary" | "company" | "workspace" | "works";
 
 /** 図の種類の一覧（正本）。描画・説明・メタ情報は diagrams/registry.tsx の Strategy に一元化。 */
 export const DIAGRAM_PATTERNS = ["steps", "guard", "compare", "mandala"] as const;

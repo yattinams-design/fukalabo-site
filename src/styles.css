@@ -331,7 +331,7 @@ h1 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: 0.01
 .btn:disabled, .btn[disabled] { opacity: 0.55; cursor: not-allowed; transform: none; }
 .logo { min-height: var(--tap); }
 .site-nav a {
-  display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 6px;
+  display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 6px; white-space: nowrap;
 }
 .site-nav .nav-cta {
   background: var(--accent); color: white; border-radius: 999px; padding: 0 18px; font-weight: 700;
@@ -603,3 +603,68 @@ h1 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: 0.01
 .mcp-intro .mcp-dev-note { margin: 14px 0 0; font-size: 0.98rem; }
 .mcp-intro .mcp-dev-label { display: inline-block; background: #7a5a2e; color: #ffffff; border-radius: 999px; padding: 2px 10px; font-size: 0.95rem; font-weight: 700; margin-right: 8px; }
 .mcp-intro .mcp-next { scroll-margin-top: 16px; }
+
+/* GB-633 改修版：AI協働ワークスペース・つくったもの */
+.ws-illust-figure { margin: 12px 0 8px; }
+.ws-illust { display: block; width: 100%; height: auto; }
+.ws-illust-narrow { display: none; }
+.ws-illust-caption { margin: 10px 0 0; font-size: 1rem; color: var(--ink-soft); text-align: center; }
+@media (max-width: 720px) {
+  .ws-illust-wide { display: none; }
+  .ws-illust-narrow { display: block; max-width: 420px; margin: 0 auto; }
+}
+.ws-status { margin: 8px 0 12px; }
+.ws-status .mcp-dev-label, .works-note .mcp-dev-label { display: inline-block; background: #7a5a2e; color: #ffffff; border-radius: 999px; padding: 2px 12px; font-size: 0.95rem; font-weight: 700; }
+.ws-home { background: #ffffff; }
+.ws-home-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.ws-home-actions .btn, .works-btn { min-height: 56px; font-size: 1.05rem; padding: 12px 22px; }
+.works-home { background: var(--paper-2); }
+.works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.works-card { display: flex; flex-direction: column; gap: 8px; padding: 22px; border: 1px solid #d5dde5; border-left: 6px solid #1a3144; border-radius: 14px; background: #ffffff; }
+.works-card h3, .works-feature h3 { margin: 0; font-size: 1.35rem; color: #1a3144; }
+.works-card p, .works-feature p { margin: 0; }
+.works-card .works-btn { margin-top: auto; align-self: flex-start; }
+.works-btn-outline { background: #ffffff; border: 2px solid #1a3144; color: #1a3144; }
+.works-btn-outline:hover { background: #f3efe7; }
+.works-note { color: var(--ink-soft); font-size: 1rem; }
+.works-block { padding: 28px 0; }
+.works-block h2 { margin-top: 0; }
+.works-block .works-grid { grid-template-columns: repeat(2, 1fr); }
+.works-feature { display: grid; grid-template-columns: 1fr auto; gap: 20px 24px; align-items: center; padding: clamp(20px, 3vw, 32px); border: 1px solid #d5dde5; border-left: 6px solid #1a3144; border-radius: 14px; background: #f7f9fb; }
+.works-feature > div { display: grid; gap: 8px; }
+.works-guest { border-left-color: #2c5c55; }
+.ws-step-grid { list-style: none; padding: 0; margin: 16px 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.ws-step { position: relative; padding: 20px 20px 20px 22px; border: 1px solid #d5dde5; border-radius: 14px; background: #ffffff; }
+.ws-step h3 { margin: 0 0 6px; font-size: 1.2rem; }
+.ws-step p { margin: 0; }
+.ws-step-num { display: inline-flex !important; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #163044; color: #ffffff; font-weight: 700; margin-bottom: 8px !important; }
+.ws-guest { padding: 28px 0; }
+.ws-guest-card { padding: clamp(20px, 3vw, 32px); border: 2px solid #2c5c55; border-radius: 14px; background: #f4faf8; }
+.ws-guest-card h2 { margin-top: 0; }
+.ws-safe { padding: 12px 0 28px; }
+.ws-services { padding: 28px 0; }
+.ws-services-card { padding: clamp(20px, 3vw, 32px); border: 1px solid #d5dde5; border-left: 6px solid #1a3144; border-radius: 14px; background: #f7f9fb; }
+.ws-services-card h2 { margin-top: 0; }
+.mcp-v081 { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.mcp-v081 li { padding: 16px; border: 1px solid #d5dde5; border-radius: 12px; background: #ffffff; }
+.mcp-v081 p { margin: 0; }
+.mcp-v081 .mcp-point-title { margin-bottom: 6px; }
+@media (max-width: 860px) {
+  .works-grid, .works-block .works-grid, .ws-step-grid, .mcp-v081 { grid-template-columns: 1fr; }
+  .works-feature { grid-template-columns: 1fr; }
+  .works-feature .works-btn, .works-card .works-btn { width: 100%; align-self: stretch; }
+  .ws-home-actions .btn { width: 100%; }
+}
+
+.nw { display: inline-block; }
+
+/* ミオ初見レビュー T-7 反映 */
+@media (min-width: 981px) and (max-width: 1360px) {
+  .site-nav { gap: 8px 10px; }
+  .site-nav a { font-size: 0.9rem; padding: 0 2px; }
+  .site-nav .nav-cta { padding: 0 14px; }
+  .header-inner { gap: 12px; }
+}
+.ws-plain { margin: 4px 0 10px; font-size: 1.15rem; font-weight: 700; color: #2c5c55; }
+.works-feature .ws-plain { font-size: 1.05rem; margin: 0; }
+.ws-guest-lead { font-weight: 700; color: #1a3144; }

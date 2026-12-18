@@ -1,0 +1,54 @@
+/* Web版 Amss 紹介ページ（公開前ドラフト）。フカラボの紺と白。文字16px以上、押せる所48px以上。 */
+.wa-hero{padding:44px 0 40px}
+.wa-hero .wa-catch{margin:0 0 18px;font-size:clamp(1.6rem,5vw,2.6rem);font-weight:700;line-height:1.4}
+.wa-br-m{display:none}
+.wa-hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;padding:0}
+.wa-hero-chips span{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:999px;background:#fff;color:#163044;font-weight:700;font-size:1.0625rem}
+
+.wa-fig{margin:16px 0 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.wa-illust{display:block;width:100%;height:auto;margin:0 auto}
+.wa-illust-desktop{max-width:1080px}
+.wa-illust-mobile{display:none;max-width:420px}
+.wa-fig figcaption{margin-top:12px;color:var(--ink-soft);font-size:1rem;line-height:1.7;text-align:left}
+@media (max-width:720px){.wa-illust-desktop{display:none}.wa-illust-mobile{display:block}.wa-fig{padding:10px}.wa-br-m{display:inline}}
+
+.wa-devices{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.wa-devices li{background:#fff;border:1px solid var(--line);border-top:6px solid #163044;border-radius:14px;padding:18px}
+.wa-devices p{margin:0;font-size:1.0625rem}
+.wa-devices .wa-dev-name{font-size:1.5rem;font-weight:700;color:#163044}
+.wa-devices .wa-dev-browser{margin:2px 0 8px;font-weight:700;color:var(--accent)}
+@media (max-width:760px){.wa-devices{grid-template-columns:1fr}}
+
+.wa-steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px;counter-reset:s}
+.wa-steps li{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.wa-step-n{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#163044;color:#fff;font-size:1.5rem;font-weight:700}
+.wa-steps p{margin:0;font-size:1.0625rem}
+.wa-steps .wa-step-t{font-size:1.25rem;font-weight:700;color:#163044;margin-bottom:4px}
+
+.wa-feats{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wa-feats li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:1.0625rem;font-weight:700;color:#163044}
+@media (max-width:760px){.wa-feats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.wa-feats{grid-template-columns:1fr}}
+
+.wa-works{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.wa-works a{display:flex;flex-direction:column;gap:2px;min-height:56px;height:100%;padding:16px 18px;background:#f7f9fb;border:1px solid #d5dde5;border-left:6px solid #1a3144;border-radius:14px;text-decoration:none;color:var(--ink)}
+.wa-works a:hover{background:#eef2f6}
+.wa-works a:focus-visible{outline:3px solid #b5651d;outline-offset:3px}
+.wa-works a[aria-current="page"]{background:#fff;border-color:#163044}
+.wa-work-k{font-size:1rem;font-weight:700;color:var(--ink-soft)}
+.wa-work-t{font-size:1.35rem;font-weight:700;color:#163044}
+.wa-work-d{font-size:1.0625rem;color:var(--ink-soft)}
+@media (max-width:760px){.wa-works{grid-template-columns:1fr}}
+
+.wa-end .wa-end-h{margin:0 0 16px;font-size:clamp(1.4rem,4vw,2rem);line-height:1.4}
+.wa-end a.sp-cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;margin-top:20px;padding:10px 28px;border-radius:999px;background:#fff;color:#163044;font-weight:700;text-decoration:none;font-size:1.0625rem;border:2px solid #f0d9a6}
+.sp-toc{scroll-margin-top:0}
+section[id]{scroll-margin-top:12px}
+/* 言葉の途中で改行しない（スマホで「ア／ムス」のように割れないように） */
+.wa-nw{display:inline-block}
+/* 冒頭の「何の道具か」の1行 */
+.wa-hero-what{margin:0 0 12px;font-size:1.125rem;font-weight:700;line-height:1.7;color:#f0d9a6}
+/* 使える端末：ボタンではなく、控えめな枠線の1行ラベル */
+.wa-hero-devices{display:inline-block;margin:20px 0 0;padding:8px 16px;border:1.5px solid rgba(255,255,255,.55);border-radius:10px;font-size:1.0625rem;line-height:1.7;color:#fff}
+.wa-hero-devices-label{display:inline-block;margin-right:10px;padding-right:10px;border-right:1px solid rgba(255,255,255,.45);font-weight:700;color:#f0d9a6}
+/* 句読点が行頭に来ないように、閉じ括弧・句点は直前の言葉と一緒に折り返す */

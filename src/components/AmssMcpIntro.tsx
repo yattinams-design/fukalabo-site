@@ -51,7 +51,7 @@ export function AmssMcpIntro() {
             <p className="mcp-status"><span>提供中</span></p>
           </li>
         </ol>
-        <p className="mcp-dev-note"><span className="mcp-dev-label">開発中（試作検証中）</span>怪しい動きを自動で止める仕組み（自動ブレーキ）は、開発中です。</p>
+        <p className="mcp-dev-note"><span className="mcp-dev-label">標準搭載（提供中）</span>怪しい動きを自動で止める仕組み（自動ブレーキ）は、標準搭載（提供中）です。</p>
 
         <ul className="mcp-honest">
           <li>書き換えると分かる記録は、書き換えに気づく（検知する）仕組みです。書き換え自体を物理的に防ぐものではありません。</li>
@@ -61,8 +61,30 @@ export function AmssMcpIntro() {
         <aside className="safety-note" data-testid="safety-note">
           <p className="safety-label">誤解しないための範囲</p>
           <p className="safety-body">確かめるのは、受付窓口を通る操作についてです。窓口自身が社外と通信しないよう設計しています。AI 本体やほかのソフトの社外通信は、お客さま側の設定・運用ルール次第（MCP の外）です。</p>
-          <p className="safety-extra">専用受付窓口（Amss MCP）の本体は提供中です。書き換えると分かる記録を備えています。怪しい動きを自動で止める仕組みの自動ブレーキとおとり検知は、試作検証中です。</p>
+          <p className="safety-extra">専用受付窓口（Amss MCP）の本体は提供中です。書き換えると分かる記録を備えています。怪しい動きを自動で止める仕組みの自動ブレーキとおとり検知は、標準搭載（提供中）です。</p>
         </aside>
+
+        <h3 className="mcp-intro-sub">最新版（0.8.1）で新しく加わったしくみ</h3>
+        <p>お客さまにお渡しする最新版では、安心して使い始め、あとから確かめられるしくみを加えました。</p>
+        <ul className="mcp-v081" data-testid="mcp-v081">
+          <li>
+            <p className="mcp-point-title">使い始める前の自己診断</p>
+            <p>導入したパソコンで、守りが正しく働くかを、外部と通信せずにまとめて確かめられます。結果は「合格」「不合格」で日本語で表示されます。</p>
+          </li>
+          <li>
+            <p className="mcp-point-title">記録の控えと見比べる印</p>
+            <p>記録帳の写しと検査の結果を、ひとまとめにして書き出せます。それとは別の場所に「見比べる印」を控えておき、あとで見比べると、記録が書き換えられていないかを確かめられます。</p>
+          </li>
+          <li>
+            <p className="mcp-point-title">導入前の試運転</p>
+            <p>本番と同じ検知を、止めずに記録だけする試運転ができます。どんな動きが検知されるかを、仕事を止めずに確かめられます。最初の設定は、これまでどおり止める動きです。</p>
+          </li>
+          <li>
+            <p className="mcp-point-title">書き込む前の状態へ戻す</p>
+            <p>受付窓口が管理しているデータは、持ち主の方が鍵を使って、書き込む前の状態へ戻せます。AI からは戻せない作りです。</p>
+          </li>
+        </ul>
+        <p className="mcp-note">書き出した記録の控えと見比べる印は、書き換えに気づく（検知する）ためのものです。電子署名は、まだ付いていません。</p>
 
         <div className="mcp-next" id="amss-mcp-next">
           <h3 className="mcp-intro-sub">次の一歩</h3>

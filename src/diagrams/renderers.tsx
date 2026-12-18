@@ -129,14 +129,14 @@ const GUARD_CHIPS = ["反撃しない", "自動ブレーキ（試作）", "お�
 
 export function GuardDiagram({ points, markerId }: DiagramRenderProps): ReactElement {
   return (
-    <svg viewBox="0 0 680 236" role="img" aria-label="専用受付窓口と、自動遮断防壁（反撃なし・試作検証中）の図">
+    <svg viewBox="0 0 680 236" role="img" aria-label="専用受付窓口と、自動遮断防壁（反撃なし・標準搭載（提供中））の図">
       <defs>
         <marker id={markerId} markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
           <path d="M0 0 L7 3 L0 6 Z" fill="#2c5c55" />
         </marker>
       </defs>
       <text x="340" y="16" textAnchor="middle" fill="#8f4d32" fontSize="13" fontWeight="700">
-        自動遮断防壁（反撃なし・試作検証中）
+        自動遮断防壁（反撃なし・標準搭載（提供中））
       </text>
       <rect x="18" y="36" width="168" height="78" rx="14" fill="#fffcf8" stroke="#e4dacb" />
       <Lines text={points[0]?.heading ?? "現場"} x={102} y={76} size={8} />

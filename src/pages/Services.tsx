@@ -16,7 +16,7 @@ export function Services({ scrollTo }: { scrollTo?: string }) {
         <p className="eyebrow">四つの取り組みと、二つのビジョン</p>
         <h1>事業内容</h1>
         <p className="lead">
-          「{CATCH}」。ご案内する取り組みは、定款に掲げる予定の事業です。料金は{PRICE}。会社は{STATUS}で、{OPEN_FOR}です。
+          「{CATCH}」。ご案内する取り組みは、定款に掲げる予定の事業です。料金は{PRICE}。会社は{STATUS}です。{OPEN_FOR}。
         </p>
       </header>
 
@@ -79,7 +79,7 @@ export function Services({ scrollTo }: { scrollTo?: string }) {
                   </div>
                   <div>
                     <p>
-                      <span className="trial">試作検証中</span>
+                      <span>標準搭載（提供中）</span>
                       自動遮断防壁（反撃なし）
                     </p>
                     <ul className="plain-list">
@@ -96,6 +96,22 @@ export function Services({ scrollTo }: { scrollTo?: string }) {
           </article>
         ))}
       </div>
+
+      <section className="wrap ws-services" id="workspace" aria-labelledby="ws-services-title" data-testid="workspace-services">
+        <div className="ws-services-card">
+          <p className="eyebrow">人と複数の AI が、同じ場所で働く</p>
+          <h2 id="ws-services-title">AI協働ワークスペース</h2>
+          <p className="ws-plain">人とAIが同じ部屋で進める仕事場</p>
+          <p>
+            人と複数の AI が同じ部屋で相談し、決まったことをそのまま依頼にして、一覧・状態ごとの並び・日程表で進められます。振り返りで出た改善点も依頼にして、お客さまやテスターの窓口まで一つにつなげられます。
+          </p>
+          <p className="ws-status"><span className="mcp-dev-label">開発中（お試し実演できます）</span></p>
+          <div className="mcp-next-actions">
+            <a className="btn btn-navy mcp-btn" href="#/workspace">AI協働ワークスペースを見る</a>
+            <a className="btn btn-ghost mcp-btn" href="#/works">つくったものを見る</a>
+          </div>
+        </div>
+      </section>
 
       <AmssMcpIntro />
 

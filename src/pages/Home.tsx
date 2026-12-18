@@ -15,6 +15,7 @@ import {
 import { ConsultCta } from "../components/ConsultCta";
 import { SafetyNote } from "../components/SafetyNote";
 import { Voices } from "../components/Voices";
+import { WorkspaceIllust } from "../components/WorkspaceIllust";
 import { DIARY_ENTRIES, DIARY_TITLE } from "../diary";
 
 export function Home() {
@@ -140,13 +141,60 @@ export function Home() {
         </div>
       </section>
 
+      <section className="band ws-home" id="workspace-home" aria-labelledby="ws-home-title" data-testid="workspace-home">
+        <div className="wrap">
+          <p className="eyebrow">人と複数の AI が、同じ場所で働く</p>
+          <h2 id="ws-home-title">AI協働ワークスペース</h2>
+          <p className="ws-plain">人とAIが同じ部屋で進める仕事場</p>
+          <p className="lead">
+            人と複数の AI が同じ部屋で相談し、決まったことをそのまま依頼にして、一覧・状態ごとの並び・日程表で進み具合を確かめられます。お客さまやテスターの窓口まで、一つの流れでつながります。
+          </p>
+          <p className="ws-status"><span className="mcp-dev-label">開発中（お試し実演できます）</span></p>
+          <WorkspaceIllust />
+          <p className="section-link ws-home-actions">
+            <a className="btn btn-navy" href="#/workspace" data-testid="workspace-home-link">AI協働ワークスペースを見る</a>
+            <a className="btn btn-ghost" href="#/workspace/guest" data-testid="workspace-home-guest">専用ルームのご案内（招待された方へ）</a>
+          </p>
+        </div>
+      </section>
+
+      <section className="band works-home" id="works-home" aria-labelledby="works-home-title" data-testid="works-home">
+        <div className="wrap">
+          <p className="eyebrow">フカラボのつくったもの</p>
+          <h2 id="works-home-title"><span className="nw">つくったもの・</span><span className="nw">お試しできるもの</span></h2>
+          <div className="works-grid">
+            <article className="works-card">
+              <p className="index">アプリを入れずに使える</p>
+              <h3>Web版 Amss</h3>
+              <p>メモ・献立・やること・時計・日記など、くらしの道具をまとめた Web 版です。iPhone・Android・パソコンの、どのブラウザでもそのまま使えます。</p>
+              <a className="btn works-btn works-btn-outline" href="./web-amss/">Web版 Amss を見る</a>
+            </article>
+            <article className="works-card">
+              <p className="index">続ける力を育てる仕組み</p>
+              <h3>侍の道</h3>
+              <p>自分の人生が、そのままRPGになる。現実でがんばった分だけ、スマホの中の侍が育つ。そんな仕組みを考えています。</p>
+              <a className="btn works-btn works-btn-outline" href="./samurai-path/">侍の道を見る</a>
+            </article>
+            <article className="works-card">
+              <p className="index">このサイトで試せる</p>
+              <h3>1枚図解・資料作成スタジオ</h3>
+              <p>文字を少なく、図を大きく。勉強会や説明に使う1枚を、ブラウザの中だけで作れます。</p>
+              <a className="btn works-btn works-btn-outline" href="#/studio">スタジオを開く</a>
+            </article>
+          </div>
+          <p className="section-link">
+            <a className="btn btn-navy" href="#/works" data-testid="works-home-link">つくったものを一覧で見る</a>
+          </p>
+        </div>
+      </section>
+
       <Voices />
 
       <section className="band diary-home" id="diary-home" data-testid="diary-home-section">
         <div className="wrap">
           <div className="diary-home-card">
             <div>
-              <p className="eyebrow">新しいコーナー</p>
+              <p className="eyebrow">開発室から</p>
               <h2>{DIARY_TITLE}</h2>
               <p>
                 人とAIチームが毎日やり取りしながら、アプリや仕組みを少しずつ磨いています。開発室のものづくりの裏側を、初回{DIARY_ENTRIES.length}本でお届けします。

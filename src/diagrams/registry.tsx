@@ -41,7 +41,7 @@ export const DIAGRAM_STRATEGIES: Readonly<Record<DiagramPattern, DiagramStrategy
     id: "guard",
     label: copyOf("guard").label,
     hint: copyOf("guard").hint,
-    caption: "社外通信 0 回と封印の検証は提供中です。自動ブレーキとおとり検知は、試作検証中です。",
+    caption: "社外通信 0 回と封印の検証は提供中です。自動ブレーキとおとり検知は、標準搭載（提供中）です。",
     usesCells: false,
     alwaysNeedsSafetyNote: true,
     render: GuardDiagram,

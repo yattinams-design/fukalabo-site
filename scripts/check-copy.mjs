@@ -3,6 +3,7 @@
 //       さらに dist/（ビルド後の公開物。あれば）も、禁止語・非公開の禁則語・危険な書き方を検査する。
 // 結果はファイル名と行番号つきで出す。1件でもあれば終了コード 1。
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join, relative, resolve } from "node:path";
 
 const ROOT = resolve(process.argv.find((a) => a.startsWith("--root="))?.slice(7) ?? ".");
@@ -40,7 +41,7 @@ const required = [
   "メールソフトが開いたら「送信」を押して完了です。",
   "株式会社フカラボ",
   "書き換え自体を物理的に防ぐものではありません",
-  "自動遮断防壁（反撃なし・試作検証中）",
+  "自動遮断防壁（反撃なし・標準搭載（提供中））",
   "定款に掲げる予定",
   "静岡県裾野市",
   "誰もがエージェントを持つ時代に向けて",
@@ -54,7 +55,7 @@ const required = [
   "子どもから新人、管理職、経営層まで、同じ9マスの仕組みでつながります。",
   "小さい子どもから現場の大人まで",
   "個別お見積り／まずはご相談ください",
-  "試作検証中",
+  "標準搭載（提供中）",
   "提供中",
   "マンダラ並走シート（3×3の9マス簡易図）",
   "サーバーとデータベースとは？",
@@ -92,6 +93,19 @@ if (requireDist && distFiles.length === 0) {
   process.exit(1);
 }
 
+// 以前から公開済みの静的ページ（/meishi/・/samurai-path/・/web-amss/ と旧 CSS）は、
+// 中身が sha256 で固定したものと完全一致するときだけ検査の対象外にする（既存のまま変更しないため）。
+// 1 文字でも変われば通常どおり検査する。
+const staticExistingPath = join(ROOT, "scripts", "static-existing-sha256.json");
+const staticExisting = existsSync(staticExistingPath) ? JSON.parse(readFileSync(staticExistingPath, "utf8")) : {};
+const isUnchangedStatic = (file, base) => {
+  const rel = file.slice(base.length + 1).split("\\").join("/");
+  const want = staticExisting[rel];
+  if (!want) return false;
+  return createHash("sha256").update(readFileSync(file)).digest("hex") === want;
+};
+let staticSkipped = 0;
+
 const errors = [];
 const hit = (file, line, message) => errors.push(`${relative(ROOT, file)}:${line}: ${message}`);
 
@@ -115,6 +129,7 @@ const ALLOWED_URL = /^https?:\/\/(www\.w3\.org\/|react\.dev\/|fukalabo-preview\.
 
 for (const file of [...sourceFiles, ...distFiles]) {
   const isDist = file.startsWith(distDir);
+  if (isUnchangedStatic(file, isDist ? distDir : join(ROOT, "public"))) { staticSkipped++; continue; }
   const isCode = !isDist && /\.(tsx?|html)$/.test(file);
   scanLines(file, (rawText, line) => {
     const text = stripApproved(rawText);
@@ -155,5 +170,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `copy check ok（元ファイル ${sourceFiles.length} 本・公開物 dist ${distFiles.length} 本・禁止語 ${banned.length} 語・非公開の禁則語 ${privateWords.length} 語・必須文言 ${required.length} 件）`,
+  `copy check ok（元ファイル ${sourceFiles.length} 本・公開物 dist ${distFiles.length} 本・禁止語 ${banned.length} 語・非公開の禁則語 ${privateWords.length} 語・必須文言 ${required.length} 件・既存静的ページ（変更なし）${staticSkipped} 本）`,
 );

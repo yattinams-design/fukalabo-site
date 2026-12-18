@@ -6,6 +6,8 @@ import { Home } from "./pages/Home";
 import { Knowledge } from "./pages/Knowledge";
 import { Services } from "./pages/Services";
 import { Studio } from "./pages/Studio";
+import { Works } from "./pages/Works";
+import { Workspace } from "./pages/Workspace";
 import { canLeave } from "./navigationGuard";
 import type { PageId, RouteState } from "./types";
 
@@ -16,6 +18,8 @@ const TITLES: Record<PageId, string> = {
   knowledge: "基礎知識・よくある質問｜株式会社フカラボ",
   diary: "きょうのフカラボ開発室（AIチーム日誌）｜株式会社フカラボ",
   company: "会社概要・お問い合わせ｜株式会社フカラボ",
+  workspace: "AI協働ワークスペース｜株式会社フカラボ",
+  works: "つくったもの・お試しできるもの｜株式会社フカラボ",
 };
 
 export function parseHash(hash: string): RouteState {
@@ -27,6 +31,8 @@ export function parseHash(hash: string): RouteState {
   if (name === "contact") return { page: "company", scrollTo: "contact" };
   if (name === "services") return { page: "services", scrollTo: rest || undefined };
   if (name === "diary") return { page: "diary", scrollTo: rest || undefined };
+  if (name === "workspace") return { page: "workspace", scrollTo: rest === "guest" ? "guest-entrance" : undefined };
+  if (name === "works") return { page: "works" };
   if (name === "studio" || name === "knowledge" || name === "company") return { page: name };
   return { page: "home" };
 }
@@ -76,6 +82,8 @@ export function App() {
       {route.page === "knowledge" ? <Knowledge /> : null}
       {route.page === "diary" ? <Diary /> : null}
       {route.page === "company" ? <Company /> : null}
+      {route.page === "workspace" ? <Workspace /> : null}
+      {route.page === "works" ? <Works /> : null}
     </Layout>
   );
 }

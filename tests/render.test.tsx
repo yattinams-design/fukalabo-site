@@ -41,10 +41,11 @@ test("事業内容・会社概要にも相談の導線と窓口の目印", () =>
   assert.ok(renderToStaticMarkup(<Company />).includes('id="contact"'));
 });
 
-test("ヘッダー：「相談する」と「会社概要・お問い合わせ」", () => {
+test("ヘッダー：「相談する」と「会社案内」（ページ見出しは「会社概要・お問い合わせ」）", () => {
   const html = renderToStaticMarkup(<Layout page="home" hash="">x</Layout>);
   assert.ok(html.includes('data-testid="nav-consult"'));
-  assert.ok(html.includes("会社概要・お問い合わせ"));
+  assert.ok(html.includes(">会社案内<"));
+  assert.ok(!html.includes(">会社概要・お問い合わせ<"));
 });
 
 test("スタジオ：消すボタン・個人情報の案内・aria-pressed、h1 は1つ", () => {
