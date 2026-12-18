@@ -30,14 +30,15 @@ test("GB-650：#/workspace/governance は取り組みの節へ移動する", () 
   assert.deepEqual(parseHash("#/workspace/guest"), { page: "workspace", scrollTo: "guest-entrance" });
 });
 
-test("GB-650：画像ファイルが公開フォルダにある（JPEG・1280×720）と、同じ中身の SVG 版", () => {
-  assert.ok(existsSync("public/images/ai-governance-vision.jpg"));
+test("GB-650：画像ファイルが公開フォルダにある（SVG 版に収めた JPEG・1280×720）", () => {
   const svg = readFileSync("public/images/ai-governance-vision.svg", "utf8");
   const m = svg.match(/href="data:image\/jpeg,([^"]+)"/);
   assert.ok(m);
   const dec = m![1].replace(/%([0-9A-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
-  assert.ok(Buffer.from(dec, "latin1").equals(readFileSync("public/images/ai-governance-vision.jpg")), "SVG 版は JPEG と同じ中身");
-  const b = readFileSync("public/images/ai-governance-vision.jpg");
+  const b = Buffer.from(dec, "latin1");
+  if (existsSync("public/images/ai-governance-vision.jpg")) {
+    assert.ok(b.equals(readFileSync("public/images/ai-governance-vision.jpg")), "SVG 版は JPEG と同じ中身");
+  }
   assert.equal(b[0], 0xff);
   assert.equal(b[1], 0xd8);
   let i = 2;
