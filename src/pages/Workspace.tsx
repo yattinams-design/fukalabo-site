@@ -1,5 +1,6 @@
 import { WorkspaceIllust } from "../components/WorkspaceIllust";
 import { ConsultCta } from "../components/ConsultCta";
+import { GovernanceVision } from "../components/GovernanceVision";
 
 /**
  * 「AI協働ワークスペース」紹介ページ（GB-633 改修版・公開前）
@@ -50,6 +51,17 @@ export function Workspace() {
           </li>
         </ol>
         <p className="bridge-banner">大事なことを決めるのは、いつも人です。AI は調べものや下準備、整理を手伝います。</p>
+      </section>
+
+      <section className="wrap gov-section" id="governance" aria-labelledby="gov-title" data-testid="governance-section">
+        <p className="eyebrow">取り組みのご紹介</p>
+        <h2 id="gov-title"><span className="nw">人とAIが安心して</span><span className="nw">一緒に働く仕組み</span></h2>
+        <p className="lead">
+          人と複数の AI が一緒に仕事を進めるとき、「だれが責任を持つのか」「どこで止まり、だれが決めるのか」が見えることが大切です。
+          フカラボは、AI協働ワークスペースを土台に、責任の所在がひと目で分かるプロジェクトの進め方づくりに取り組んでいます。
+        </p>
+        <p className="ws-status"><span className="mcp-dev-label">開発中（お試し実演できます）</span></p>
+        <GovernanceVision />
       </section>
 
       <section className="wrap ws-guest" id="guest-entrance" aria-labelledby="ws-guest-title" data-testid="guest-entrance">

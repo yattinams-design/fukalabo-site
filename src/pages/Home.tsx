@@ -16,6 +16,7 @@ import { ConsultCta } from "../components/ConsultCta";
 import { SafetyNote } from "../components/SafetyNote";
 import { Voices } from "../components/Voices";
 import { WorkspaceIllust } from "../components/WorkspaceIllust";
+import { GovernanceVision } from "../components/GovernanceVision";
 import { DIARY_ENTRIES, DIARY_TITLE } from "../diary";
 
 export function Home() {
@@ -154,6 +155,21 @@ export function Home() {
           <p className="section-link ws-home-actions">
             <a className="btn btn-navy" href="#/workspace" data-testid="workspace-home-link">AI協働ワークスペースを見る</a>
             <a className="btn btn-ghost" href="#/workspace/guest" data-testid="workspace-home-guest">専用ルームのご案内（招待された方へ）</a>
+          </p>
+        </div>
+      </section>
+
+      <section className="band gov-home" id="governance-home" aria-labelledby="gov-home-title" data-testid="governance-home">
+        <div className="wrap">
+          <p className="eyebrow">取り組みのご紹介</p>
+          <h2 id="gov-home-title"><span className="nw">人とAIが安心して</span><span className="nw">一緒に働く仕組み</span></h2>
+          <p className="lead">
+            人と複数の AI が一緒に仕事を進めるとき、「だれが責任を持つのか」「どこで止まり、だれが決めるのか」が見えることが大切です。
+            フカラボは、AI協働ワークスペースを土台に、責任の所在がひと目で分かるプロジェクトの進め方づくりに取り組んでいます。
+          </p>
+          <GovernanceVision />
+          <p className="section-link">
+            <a className="btn btn-navy" href="#/workspace/governance" data-testid="governance-home-link">この取り組みを詳しく見る</a>
           </p>
         </div>
       </section>

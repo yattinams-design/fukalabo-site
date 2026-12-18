@@ -31,7 +31,7 @@ export function parseHash(hash: string): RouteState {
   if (name === "contact") return { page: "company", scrollTo: "contact" };
   if (name === "services") return { page: "services", scrollTo: rest || undefined };
   if (name === "diary") return { page: "diary", scrollTo: rest || undefined };
-  if (name === "workspace") return { page: "workspace", scrollTo: rest === "guest" ? "guest-entrance" : undefined };
+  if (name === "workspace") return { page: "workspace", scrollTo: rest === "guest" ? "guest-entrance" : rest === "governance" ? "governance" : undefined };
   if (name === "works") return { page: "works" };
   if (name === "studio" || name === "knowledge" || name === "company") return { page: name };
   return { page: "home" };
