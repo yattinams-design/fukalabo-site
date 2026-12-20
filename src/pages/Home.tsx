@@ -17,6 +17,7 @@ import { SafetyNote } from "../components/SafetyNote";
 import { Voices } from "../components/Voices";
 import { WorkspaceIllust } from "../components/WorkspaceIllust";
 import { GovernanceVision } from "../components/GovernanceVision";
+import { Tenki9Intro, TENKI9_LEAD } from "../components/Tenki9Intro";
 import { DIARY_ENTRIES, DIARY_TITLE } from "../diary";
 
 export function Home() {
@@ -170,6 +171,20 @@ export function Home() {
           <GovernanceVision />
           <p className="section-link">
             <a className="btn btn-navy" href="#/workspace/governance" data-testid="governance-home-link">この取り組みを詳しく見る</a>
+          </p>
+        </div>
+      </section>
+
+      <section className="band tenki9-home" id="tenki9" aria-labelledby="tenki9-home-title" data-testid="tenki9-home">
+        <div className="wrap">
+          <p className="eyebrow">新プロダクト</p>
+          <h2 id="tenki9-home-title">Tenki9（テンキナイン）</h2>
+          <p className="tenki9-plain">業界の変化を、天気予報のようにひと目で</p>
+          <p className="lead">{TENKI9_LEAD}</p>
+          <p className="ws-status"><span className="mcp-dev-label">MVP開発中</span></p>
+          <Tenki9Intro />
+          <p className="section-link">
+            <a className="btn btn-navy" href="#/works" data-testid="tenki9-home-link">つくったものを見る</a>
           </p>
         </div>
       </section>

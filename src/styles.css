@@ -688,3 +688,37 @@ h1 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: 0.01
 @media (max-width: 720px) {
   .gov-pillars { grid-template-columns: 1fr; }
 }
+
+/* 新プロダクト Tenki9（テンキナイン） */
+.tenki9-home { background: #f7f4ee; }
+.tenki9-plain { margin: 4px 0 10px; font-size: 1.15rem; font-weight: 700; color: #2c5c55; }
+.tenki9-block { margin-top: 8px; }
+.tenki9-figure { margin: 16px 0 20px; }
+.tenki9-zoom {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #d5dde5;
+  background: #163044;
+  box-shadow: 0 6px 18px rgba(22, 48, 68, 0.08);
+}
+.tenki9-zoom:focus-visible { outline: 3px solid #2c5c55; outline-offset: 3px; }
+.tenki9-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.tenki9-caption { margin: 8px 0 0; font-size: 0.98rem; color: var(--ink-soft); text-align: center; }
+.tenki9-features { list-style: none; padding: 0; margin: 16px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tenki9-feature { padding: 20px 20px 20px 22px; border: 1px solid #d5dde5; border-top: 5px solid #163044; border-radius: 14px; background: #ffffff; }
+.tenki9-feature:nth-child(2) { border-top-color: #1f7a8c; }
+.tenki9-feature:nth-child(3) { border-top-color: #b8862b; }
+.tenki9-feature-num { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #163044; color: #ffffff; font-weight: 700; margin: 0 0 8px; }
+.tenki9-feature-title { margin: 0 0 6px; font-size: 1.2rem; color: var(--navy); }
+.tenki9-feature p { margin: 0; line-height: 1.8; }
+.works-tenki9 { margin-bottom: 8px; }
+@media (max-width: 860px) {
+  .tenki9-features { grid-template-columns: 1fr; }
+}
