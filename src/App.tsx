@@ -28,6 +28,7 @@ export function parseHash(hash: string): RouteState {
   if (name === "voices") return { page: "home", scrollTo: "voices" };
   if (name === "why") return { page: "home", scrollTo: "why" };
   if (name === "vision") return { page: "home", scrollTo: "vision" };
+  if (name === "tenki9") return { page: "home", scrollTo: "tenki9" };
   if (name === "contact") return { page: "company", scrollTo: "contact" };
   if (name === "services") return { page: "services", scrollTo: rest || undefined };
   if (name === "diary") return { page: "diary", scrollTo: rest || undefined };
