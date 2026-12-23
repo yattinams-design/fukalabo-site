@@ -1,12 +1,20 @@
 /** 公式お問い合わせ窓口（Gmail）。宛先はこの1か所だけで決める。 */
 export const CONTACT_EMAIL = "yattinams@gmail.com";
 
+/**
+ * 全プロダクト共通の書き込み専用フォーム。
+ * URL・表示名・表示 ON/OFF はここだけで決める。社内共有ページやチャット部屋へはつながない。
+ */
+export const VOICE_FORM_ENABLED = true;
+export const VOICE_FORM_LABEL = "ご意見・お問い合わせ";
+export const VOICE_FORM_URL = "https://amss-ai-room.amss-team.workers.dev/voice?from=fukalabo";
+
 export const CONTACT_TOPICS = [
   "AI 分身・業務整理",
   "社内データ連携",
   "1枚図解・勉強会",
   "30分お試し実演",
-  "基礎教育・マンダラの並走",
+  "基礎教育・9マスの並走",
   "その他",
 ] as const;
 

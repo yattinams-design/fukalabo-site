@@ -18,10 +18,14 @@ test("#/contact は会社概要の窓口へ", () => {
   assert.deepEqual(parseHash("#/studio"), { page: "studio" });
 });
 
-test("ホーム：最初の主ボタンが「相談する」、範囲の注記は1回", () => {
+test("ホーム：最初の主ボタンが「ご意見・お問い合わせ」、範囲の注記は1回", () => {
   const html = renderToStaticMarkup(<Home />);
   const first = html.indexOf('class="btn ');
-  assert.ok(html.slice(first, first + 200).includes("相談する"));
+  assert.ok(html.slice(first, first + 240).includes("ご意見・お問い合わせ"));
+  assert.ok(html.includes('data-testid="hero-voice"'));
+  assert.ok(html.includes('href="https://amss-ai-room.amss-team.workers.dev/voice?from=fukalabo"'));
+  assert.ok(html.includes('target="_blank"'));
+  assert.ok(html.includes('rel="noopener noreferrer"'));
   assert.ok(html.indexOf('data-testid="hero-consult"') < html.indexOf('data-testid="safety-note"'));
   assert.equal(count(html, 'data-testid="safety-note"'), 1);
   assert.ok(count(html, 'href="#/contact"') >= 2);
@@ -46,6 +50,16 @@ test("ヘッダー：「相談する」と「会社案内」（ページ見出�
   assert.ok(html.includes('data-testid="nav-consult"'));
   assert.ok(html.includes(">会社案内<"));
   assert.ok(!html.includes(">会社概要・お問い合わせ<"));
+});
+
+test("フッターに書き込み専用フォームへのリンクがある", () => {
+  const html = renderToStaticMarkup(<Layout page="home" hash="">x</Layout>);
+  assert.ok(html.includes('data-testid="footer-voice"'));
+  assert.ok(html.includes('href="https://amss-ai-room.amss-team.workers.dev/voice?from=fukalabo"'));
+  assert.ok(html.includes('target="_blank"'));
+  assert.ok(html.includes('rel="noopener noreferrer"'));
+  assert.equal(html.includes("amss-ai-room.amss-team.workers.dev/voice?from=web-amss"), false);
+  assert.equal(/amss-ai-room\.amss-team\.workers\.dev\/(?!voice\?from=)/.test(html), false);
 });
 
 test("スタジオ：消すボタン・個人情報の案内・aria-pressed、h1 は1つ", () => {

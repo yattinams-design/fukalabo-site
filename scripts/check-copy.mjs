@@ -36,7 +36,7 @@ const PRIVATE_LIST = process.env.FUKALABO_PRIVATE_LIST ?? resolve(ROOT, "..", "f
 
 const required = [
   "設立準備中（2027年1月設立予定）",
-  "ご相談はメールで受け付けています",
+  "ご意見はフォームで受け付けています",
   "メール作成画面を開く",
   "メールソフトが開いたら「送信」を押して完了です。",
   "株式会社フカラボ",
@@ -125,7 +125,7 @@ if (existsSync(PRIVATE_LIST)) {
   process.exit(1);
 }
 
-const ALLOWED_URL = /^https?:\/\/(www\.w3\.org\/|react\.dev\/|fukalabo-preview\.pages\.dev\/|fukalabo-en-preview\.pages\.dev\/)/;
+const ALLOWED_URL = /^https?:\/\/(www\.w3\.org\/|react\.dev\/|fukalabo-preview\.pages\.dev\/|fukalabo-en-preview\.pages\.dev\/|amss-ai-room\.amss-team\.workers\.dev\/voice\?from=(fukalabo|web-amss)$)/;
 
 for (const file of [...sourceFiles, ...distFiles]) {
   const isDist = file.startsWith(distDir);

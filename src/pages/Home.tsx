@@ -13,6 +13,8 @@ import {
   WHY_NOW,
 } from "../content";
 import { ConsultCta } from "../components/ConsultCta";
+import { VoiceFormLink } from "../components/VoiceFormLink";
+import { VOICE_FORM_ENABLED } from "../contact";
 import { SafetyNote } from "../components/SafetyNote";
 import { Voices } from "../components/Voices";
 import { WorkspaceIllust } from "../components/WorkspaceIllust";
@@ -38,12 +40,27 @@ export function Home() {
               {COMPANY}は、静岡県裾野市を拠点に、中小企業と現場の目線で AI の導入をお手伝いします。
             </p>
             <div className="hero-actions">
-              <a className="btn btn-primary btn-large" href="#/contact" data-testid="hero-consult">
-                相談する
-              </a>
-              <a className="btn btn-navy" href="#/services">
-                事業内容を見る
-              </a>
+              {VOICE_FORM_ENABLED ? (
+                <VoiceFormLink className="btn btn-primary btn-large" testId="hero-voice" />
+              ) : (
+                <a className="btn btn-primary btn-large" href="#/contact" data-testid="hero-consult">
+                  相談する
+                </a>
+              )}
+              {VOICE_FORM_ENABLED ? (
+                <a className="btn btn-navy" href="#/contact" data-testid="hero-consult">
+                  相談する
+                </a>
+              ) : (
+                <a className="btn btn-navy" href="#/services">
+                  事業内容を見る
+                </a>
+              )}
+              {VOICE_FORM_ENABLED ? (
+                <a className="btn btn-ghost" href="#/services">
+                  事業内容を見る
+                </a>
+              ) : null}
               <a className="btn btn-ghost" href="#/studio">
                 1枚資料を作ってみる
               </a>

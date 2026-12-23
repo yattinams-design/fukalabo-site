@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { CATCH, COMPANY, NAV, OPEN_FOR, PLACE, PRICE, STATUS, STATUS_LINE } from "../content";
 import type { PageId } from "../types";
+import { VoiceFormLink } from "./VoiceFormLink";
 
 export function Layout({
   page,
@@ -109,6 +110,7 @@ export function Layout({
             <p>お客さまの声の欄は、掲載イメージ（サンプル）です。実在の発言ではありません。</p>
           </div>
           <div className="footer-links">
+            <VoiceFormLink testId="footer-voice" />
             <a href="#/contact">相談する</a>
             {NAV.map((item) => (
               <a key={item.href} href={item.href}>

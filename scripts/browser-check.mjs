@@ -80,13 +80,15 @@ check("FAQ は初期状態で閉じている", faq.total > 0 && faq.open === 0, 
 await evalJs("document.querySelector('.faq summary').click()"); await sleep(100);
 check("FAQ はタップで開く", (await evalJs("document.querySelectorAll('.faq details[open]').length")) === 1);
 
-// スマホのファーストビューに「相談する」
+// スマホのファーストビューに「ご意見・お問い合わせ」
 await open("#/", 412, 915, true);
-const fv = await evalJs("(() => { const r = document.querySelector('[data-testid=hero-consult]').getBoundingClientRect(); return { bottom: Math.round(r.bottom), vh: innerHeight }; })()");
-check("スマホの最初の画面に「相談する」が入る", fv.bottom <= fv.vh, JSON.stringify(fv));
+const fv = await evalJs("(() => { const voice = document.querySelector('[data-testid=hero-voice]'); const consult = document.querySelector('[data-testid=hero-consult]'); const vr = voice.getBoundingClientRect(); const cr = consult.getBoundingClientRect(); return { voiceBottom: Math.round(vr.bottom), consultBottom: Math.round(cr.bottom), vh: innerHeight, href: voice.getAttribute('href'), target: voice.getAttribute('target'), rel: voice.getAttribute('rel'), label: voice.textContent.trim() }; })()");
+check("スマホの最初の画面に「ご意見・お問い合わせ」が入る", fv.voiceBottom <= fv.vh && fv.label === "ご意見・お問い合わせ", JSON.stringify(fv));
+check("ホームのフォームリンクは書き込み専用 URL で、新しいタブ用の属性がある", fv.href === "https://amss-ai-room.amss-team.workers.dev/voice?from=fukalabo" && fv.target === "_blank" && fv.rel === "noopener noreferrer", JSON.stringify(fv));
 await evalJs("document.querySelector('[data-testid=hero-consult]').click()"); await sleep(900);
-const contact = await evalJs("(() => { const r = document.getElementById('contact').getBoundingClientRect(); return { hash: location.hash, top: Math.round(r.top), vh: innerHeight }; })()");
+const contact = await evalJs("(() => { const r = document.getElementById('contact').getBoundingClientRect(); const voice = document.querySelector('[data-testid=contact-voice-link]'); return { hash: location.hash, top: Math.round(r.top), vh: innerHeight, voiceHref: voice?.getAttribute('href'), voiceTarget: voice?.getAttribute('target'), voiceRel: voice?.getAttribute('rel') }; })()");
 check("「相談する」で窓口（お問い合わせ）へ移る", contact.hash === "#/contact" && contact.top < contact.vh, JSON.stringify(contact));
+check("窓口の主導線が書き込み専用フォーム", contact.voiceHref === "https://amss-ai-room.amss-team.workers.dev/voice?from=fukalabo" && contact.voiceTarget === "_blank" && contact.voiceRel === "noopener noreferrer", JSON.stringify(contact));
 
 // 「消す」の確認
 await open("#/studio", 1280, 800, false);

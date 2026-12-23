@@ -364,6 +364,8 @@ h1 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: 0.01
 }
 .consult-inner h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: 0.02em; }
 .consult-inner p { margin: 0; color: #d9e2ea; max-width: 44rem; }
+.consult-actions { display: flex; flex-direction: column; gap: 10px; flex: none; }
+.consult-inner .consult-mail { background: transparent; color: #faf7f2; border-color: #e7eef3; }
 .page .consult-cta { margin-top: 40px; }
 .privacy-note {
   margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); color: #6e3a24; font-weight: 700; font-size: 0.92rem;
@@ -373,14 +375,21 @@ h1 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: 0.01
 .preview-actions { margin-bottom: 12px; }
 .mobile-only { display: none !important; }
 .contact:focus { outline: 3px solid var(--accent); outline-offset: 4px; }
+.contact-voice { display: grid; gap: 12px; justify-items: start; margin: 0 0 20px; padding: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+.contact-voice p { margin: 0; }
+.contact-mail-heading { margin: 8px 0 8px; font-size: 1.15rem; }
 @media (max-width: 980px) {
   .mobile-only { display: flex !important; }
   .desktop-only { display: none !important; }
   .site-nav a { width: 100%; }
   .site-nav .nav-cta { justify-content: center; margin-top: 8px; }
   .consult-inner { flex-direction: column; align-items: stretch; padding: 24px; }
+  .consult-actions .btn { width: 100%; }
+  .cta-inner { flex-direction: column; align-items: stretch; }
+  .cta-inner .btn { width: 100%; }
   .hero { padding-top: 32px; }
   .hero-actions .btn { flex: 1 1 100%; }
+  .contact-voice .btn { width: 100%; }
 }
 @media print {
   .consult-cta, .mobile-only, .preview-actions { display: none !important; }
