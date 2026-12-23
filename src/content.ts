@@ -424,6 +424,11 @@ export const ARTICLES = [
   "ソフトウェア、データ、商標その他の知的財産権の取得、管理、使用許諾及び譲渡",
 ] as const;
 
+/** 「らくらく9マス」の公開先（Amss ゲーム試しのサイト内の1ページ） */
+export const RAKU9_URL = "https://yattinams-design.github.io/amss-games/raku-9masu.html";
+export const RAKU9_LEAD =
+  "かなえたいことを一言書くと、9マスの表で64の小さな行動に分かれます。今日やる1つから始めて、一年のふり返りや、来年の月ごとの計画づくりにも使えます。";
+
 export const NAV = [
   { id: "home" as const, href: "#/", label: "ホーム" },
   { id: "services" as const, href: "#/services", label: "事業内容" },

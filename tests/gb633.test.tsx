@@ -47,7 +47,7 @@ test("経路：#/workspace・#/workspace/guest・#/works", () => {
 
 test("つくったもの：公開の成果物と開発中のもの、招待された方向けの案内がある", () => {
   const html = renderToStaticMarkup(<Works />);
-  for (const id of ["web-amss", "samurai", "studio", "diary", "workspace", "guest"]) {
+  for (const id of ["web-amss", "samurai", "raku-9masu", "studio", "diary", "workspace", "guest"]) {
     assert.ok(html.includes('data-testid="works-' + id + '"'), id);
   }
   assert.ok(html.includes('href="./web-amss/"'));

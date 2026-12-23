@@ -6,6 +6,8 @@ import {
   PILLARS,
   PLACE,
   PRICE,
+  RAKU9_LEAD,
+  RAKU9_URL,
   OPEN_FOR,
   SCOPE_LINE,
   STATUS,
@@ -222,6 +224,12 @@ export function Home() {
               <h3>侍の道</h3>
               <p>自分の人生が、そのままRPGになる。現実でがんばった分だけ、スマホの中の侍が育つ。そんな仕組みを考えています。</p>
               <a className="btn works-btn works-btn-outline" href="./samurai-path/">侍の道を見る</a>
+            </article>
+            <article className="works-card">
+              <p className="index">目標と毎日を整える自己管理アプリ</p>
+              <h3>らくらく9マス</h3>
+              <p>{RAKU9_LEAD}</p>
+              <a className="btn works-btn works-btn-outline" href={RAKU9_URL} target="_blank" rel="noopener noreferrer">らくらく9マスを開く</a>
             </article>
             <article className="works-card">
               <p className="index">このサイトで試せる</p>

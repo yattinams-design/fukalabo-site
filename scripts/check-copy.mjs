@@ -125,7 +125,7 @@ if (existsSync(PRIVATE_LIST)) {
   process.exit(1);
 }
 
-const ALLOWED_URL = /^https?:\/\/(www\.w3\.org\/|react\.dev\/|fukalabo-preview\.pages\.dev\/|fukalabo-en-preview\.pages\.dev\/|amss-ai-room\.amss-team\.workers\.dev\/voice\?from=(fukalabo|web-amss)$)/;
+const ALLOWED_URL = /^https?:\/\/(www\.w3\.org\/|react\.dev\/|fukalabo-preview\.pages\.dev\/|fukalabo-en-preview\.pages\.dev\/|amss-ai-room\.amss-team\.workers\.dev\/voice\?from=(fukalabo|web-amss)$|yattinams-design\.github\.io\/amss-games\/raku-9masu\.html$)/;
 
 for (const file of [...sourceFiles, ...distFiles]) {
   const isDist = file.startsWith(distDir);

@@ -1,4 +1,5 @@
 import { ConsultCta } from "../components/ConsultCta";
+import { RAKU9_LEAD, RAKU9_URL } from "../content";
 import { Tenki9Intro, TENKI9_LEAD } from "../components/Tenki9Intro";
 
 /**
@@ -35,6 +36,16 @@ const PUBLIC_WORKS: readonly Work[] = [
     href: "./samurai-path/",
     label: "侍の道を見る",
     note: "構想段階のアイデアです。",
+  },
+  {
+    id: "raku-9masu",
+    kind: "目標と毎日を整える自己管理アプリ",
+    title: "らくらく9マス",
+    text: RAKU9_LEAD,
+    href: RAKU9_URL,
+    label: "らくらく9マスを開く",
+    note: "お試し版です。別のサイトで開きます。AI は使わず、書いた内容はお使いのブラウザの中だけに残ります。",
+    external: true,
   },
   {
     id: "studio",
@@ -74,7 +85,7 @@ export function Works() {
               <h3>{work.title}</h3>
               <p>{work.text}</p>
               {work.note ? <p className="works-note">{work.note}</p> : null}
-              <a className="btn works-btn works-btn-outline" href={work.href}>{work.label}</a>
+              <a className="btn works-btn works-btn-outline" href={work.href} {...(work.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{work.label}</a>
             </article>
           ))}
         </div>
