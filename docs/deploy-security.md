@@ -31,4 +31,4 @@ Cross-Origin-Opener-Policy: same-origin
 | 入力の表示 | React のテキスト描画だけ。`dangerouslySetInnerHTML`・`eval`・`innerHTML` は使わない（`scripts/check-copy.mjs` で検査） |
 | Markdown 書き出し | 入力の改行をまとめ、`< > &` を文字参照に、Markdown 記号を `\\` で打ち消す（`src/export/markdown.ts`） |
 | 下書き | このブラウザの localStorage だけ。容量超過・プライベートモード・破損・形式違いを区別して知らせる（`src/repository/draftRepository.ts`）。消すときは必ず確認 |
-| 問い合わせ | サイトからは送信しない・保存しない。入力内容を mailto リンク（件名・本文は URL エンコード）に入れ、利用者のメールソフトで送る。宛先は公式窓口 yattinams@gmail.com のみ（src/contact.ts） |
+| 問い合わせ | 主導線は書き込み専用フォーム（`src/contact.ts` の `VOICE_FORM_URL`。表示 ON/OFF は `VOICE_FORM_ENABLED`）。メール窓口はサイトからは送信しない・保存しない。入力内容を mailto リンク（件名・本文は URL エンコード）に入れ、利用者のメールソフトで送る。宛先は公式窓口 yattinams@gmail.com のみ（src/contact.ts） |

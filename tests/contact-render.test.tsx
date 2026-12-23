@@ -22,6 +22,21 @@ test("お問い合わせ：正式窓口・メール作成ボタン・コピー�
   assert.ok(m![1].startsWith("mailto:yattinams@gmail.com?subject="));
 });
 
+test("お問い合わせ：フォームが主導線で、外部リンク属性が付いている", () => {
+  const html = renderToStaticMarkup(<Company />);
+  assert.ok(html.includes('data-testid="contact-voice"'));
+  assert.ok(html.includes('data-testid="contact-voice-link"'));
+  assert.ok(html.includes("ご意見・お問い合わせ"));
+  assert.ok(html.includes("メールでのご相談"));
+  const voiceAt = html.indexOf('data-testid="contact-voice-link"');
+  const mailAt = html.indexOf('data-testid="open-mail"');
+  assert.ok(voiceAt >= 0 && mailAt > voiceAt);
+  assert.ok(html.includes('href="https://amss-ai-room.amss-team.workers.dev/voice?from=fukalabo"'));
+  assert.ok(html.includes('target="_blank"'));
+  assert.ok(html.includes('rel="noopener noreferrer"'));
+  assert.equal(html.includes("マンダラ"), false);
+});
+
 test("全ページの描画に POC 表記がない", () => {
   for (const el of [<Home />, <Services />, <Knowledge />, <Studio />, <Company />]) {
     assert.equal(/poc/i.test(renderToStaticMarkup(el)), false);

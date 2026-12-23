@@ -1,8 +1,17 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildMailto, CONTACT_EMAIL, contactBody, contactSubject, copyText, COPY_FALLBACK, COPY_OK } from "../src/contact";
+import { buildMailto, CONTACT_EMAIL, contactBody, contactSubject, copyText, COPY_FALLBACK, COPY_OK, VOICE_FORM_ENABLED, VOICE_FORM_LABEL, VOICE_FORM_URL } from "../src/contact";
 
 const input = { name: "山田 & 花子", organization: "テスト株式会社", topic: "社内データ連携", message: "一行目\n二行目 <b>?a=b&c=d#e</b>" };
+
+test("書き込み専用フォームの URL・表示名・表示 ON が定数で決まる", () => {
+  assert.equal(VOICE_FORM_ENABLED, true);
+  assert.equal(VOICE_FORM_LABEL, "ご意見・お問い合わせ");
+  assert.equal(VOICE_FORM_URL, "https://amss-ai-room.amss-team.workers.dev/voice?from=fukalabo");
+  const url = new URL(VOICE_FORM_URL);
+  assert.equal(url.pathname, "/voice");
+  assert.equal(url.searchParams.get("from"), "fukalabo");
+});
 
 test("mailto は公式窓口あてで、件名・本文が URL エンコードされている", () => {
   const href = buildMailto(input);

@@ -3,7 +3,7 @@ import type { DiagramPattern, Sheet } from "./types";
 export const CATCH = "誰もがエージェントを持つ時代に向けて";
 export const TAGLINE = "AI を、現場の安心できる相棒に。";
 export const STATUS = "設立準備中（2027年1月設立予定）";
-export const OPEN_FOR = "ご相談はメールで受け付けています";
+export const OPEN_FOR = "ご意見はフォームで受け付けています";
 export const STATUS_LINE = `${STATUS}／${OPEN_FOR}`;
 export const PLACE = "静岡県裾野市";
 export const COMPANY = "株式会社フカラボ";

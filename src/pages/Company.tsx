@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import { ARTICLES, CATCH, COMPANY, MANDALA_BRIDGE, PLACE, PRICE, STATUS_LINE } from "../content";
-import { buildMailto, CONTACT_EMAIL, CONTACT_LIMITS, CONTACT_TOPICS, copyText } from "../contact";
+import { ARTICLES, CATCH, COMPANY, MANDALA_BRIDGE, PLACE, PRICE, STATUS, STATUS_LINE } from "../content";
+import { buildMailto, CONTACT_EMAIL, CONTACT_LIMITS, CONTACT_TOPICS, copyText, VOICE_FORM_ENABLED } from "../contact";
+import { VoiceFormLink } from "../components/VoiceFormLink";
 
 export function Company() {
   const [name, setName] = useState("");
@@ -34,7 +35,7 @@ export function Company() {
           </div>
           <div>
             <dt>設立予定</dt>
-            <dd>{STATUS_LINE}</dd>
+            <dd>{STATUS}</dd>
           </div>
           <div>
             <dt>所在地</dt>
@@ -53,15 +54,24 @@ export function Company() {
                 ))}
               </ol>
               <p>
-                基礎教育とマンダラアートの並走は、研修・教材の企画制作と、AI アシスタントのソフトウェアの企画開発の中で行います。自社で整えたソフトウェア・データ・教材などの知的財産は、分かりやすい条件で使っていただけるように管理します。{MANDALA_BRIDGE}
+                基礎教育と9マスの並走は、研修・教材の企画制作と、AI アシスタントのソフトウェアの企画開発の中で行います。自社で整えたソフトウェア・データ・教材などの知的財産は、分かりやすい条件で使っていただけるように管理します。{MANDALA_BRIDGE}
               </p>
             </dd>
           </div>
         </dl>
         <div className="contact" data-testid="contact" id="contact" tabIndex={-1}>
           <h2>お問い合わせ</h2>
+          {VOICE_FORM_ENABLED ? (
+            <div className="contact-voice" data-testid="contact-voice">
+              <p>
+                ご意見・お問い合わせは、書き込み専用のフォームから送れます。名前は書かなくて大丈夫です。新しいタブで開きます。
+              </p>
+              <VoiceFormLink className="btn btn-primary btn-large" testId="contact-voice-link" />
+            </div>
+          ) : null}
+          <h3 className="contact-mail-heading">{VOICE_FORM_ENABLED ? "メールでのご相談" : "お問い合わせ"}</h3>
           <p>
-            ご相談は、メールで受け付けています。下の欄に書いて「メール作成画面を開く」を押すと、お使いのメールソフトが開きます。
+            メールでも受け付けています。下の欄に書いて「メール作成画面を開く」を押すと、お使いのメールソフトが開きます。
             <strong>メールソフトが開いたら「送信」を押して完了です。</strong>
           </p>
 
