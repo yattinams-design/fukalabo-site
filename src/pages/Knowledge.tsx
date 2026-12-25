@@ -25,7 +25,7 @@ export function Knowledge() {
         <p className="eyebrow">専門用語を、日常のたとえに</p>
         <h1>基礎知識・よくある質問</h1>
         <p className="lead">
-          IT が初めての方にも伝わるように、生成 AI、受付窓口、自動遮断防壁（反撃なし）、マンダラの並走を、日常のたとえでまとめています。
+          IT が初めての方にも伝わるように、生成 AI、受付窓口、自動遮断防壁（反撃なし）、9マスの並走を、日常のたとえでまとめています。
         </p>
         <SafetyNote id="scope" />
         <label className="search">
@@ -33,7 +33,7 @@ export function Knowledge() {
           <input
             data-testid="knowledge-search"
             value={query}
-            placeholder="例：受付、防壁、マンダラ、子ども、料金"
+            placeholder="例：受付、防壁、9マス、子ども、料金"
             onChange={(event) => setQuery(event.target.value)}
           />
         </label>

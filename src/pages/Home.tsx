@@ -127,9 +127,9 @@ export function Home() {
             </article>
             <article className="vision-card">
               <p className="index">ビジョン</p>
-              <h3>マンダラアートで AI と並走できる仕組み</h3>
+              <h3>9マスで AI と並走できる仕組み</h3>
               <p>
-                目標や課題を、9マスのマンダラアートで見えるようにします。真ん中に大切にしたいこと、周りに一歩ずつを置きます。子どもも大人も、AI エージェントと一緒に進めていけます。
+                目標や課題を、9マスで見えるようにします。真ん中に大切にしたいこと、周りに一歩ずつを置きます。子どもも大人も、AI エージェントと一緒に進めていけます。
               </p>
               <p className="bridge">{MANDALA_BRIDGE}</p>
             </article>

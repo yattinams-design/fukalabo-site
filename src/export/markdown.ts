@@ -34,7 +34,7 @@ export function sheetToMarkdown(target: Sheet): string {
     .join("\n");
   const c = target.cells.map(escapeTableCell);
   const cells = strategy.usesCells
-    ? `\n## マンダラ（3×3）\n\n| ${c[0]} | ${c[1]} | ${c[2]} |\n| --- | --- | --- |\n| ${c[3]} | ${c[4]} | ${c[5]} |\n| ${c[6]} | ${c[7]} | ${c[8]} |\n`
+    ? `\n## 9マス（3×3）\n\n| ${c[0]} | ${c[1]} | ${c[2]} |\n| --- | --- | --- |\n| ${c[3]} | ${c[4]} | ${c[5]} |\n| ${c[6]} | ${c[7]} | ${c[8]} |\n`
     : "";
   const safety = needsSafetyNote(target) ? `\n## 誤解しないための範囲\n\n${SAFETY_NOTE}\n\n${SCOPE_LINE}\n` : "";
   return `# ${e(target.title)}
