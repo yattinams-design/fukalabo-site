@@ -74,6 +74,9 @@ export function Works() {
         <p className="lead">
           フカラボがつくったアプリや仕組み、このサイトでお試しいただける道具を、ここにまとめました。気になるものからご覧ください。
         </p>
+        <p className="section-link">
+          <a className="btn btn-navy" href="./showcase/" data-testid="works-showcase-link">目的から探す：実績・成果物のご案内</a>
+        </p>
       </header>
 
       <section className="wrap works-block" aria-labelledby="works-public-title">
