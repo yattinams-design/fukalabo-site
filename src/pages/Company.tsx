@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { ARTICLES, CATCH, COMPANY, MANDALA_BRIDGE, PLACE, PRICE, STATUS, STATUS_LINE } from "../content";
 import { buildMailto, CONTACT_EMAIL, CONTACT_LIMITS, CONTACT_TOPICS, copyText, VOICE_FORM_ENABLED } from "../contact";
 import { VoiceFormLink } from "../components/VoiceFormLink";
+import { PRIVACY_PATH, TERMS_PATH } from "../legal";
 
 export function Company() {
   const [name, setName] = useState("");
@@ -143,6 +144,16 @@ export function Company() {
           <a className="btn btn-ghost" href="#/voices">
             掲載イメージを見る
           </a>
+        </p>
+      </section>
+      <section className="wrap company-note" data-testid="company-legal">
+        <h2>アプリのプライバシーと利用条件</h2>
+        <p>
+          アプリ「アムス（Amss）」の個人情報の扱いと利用条件は、次のページで案内しています。
+        </p>
+        <p className="company-legal-links">
+          <a href={PRIVACY_PATH}>プライバシーポリシー</a>
+          <a href={TERMS_PATH}>利用規約</a>
         </p>
       </section>
     </div>
