@@ -12,7 +12,7 @@ function Lines({
   x,
   y,
   size = 8,
-  fill = "#1a3144",
+  fill = "#0b132b",
   weight = 700,
 }: {
   text: string;
@@ -45,7 +45,7 @@ export function StepsDiagram({ points, markerId }: DiagramRenderProps): ReactEle
     <svg viewBox="0 0 680 210" role="img" aria-label="3ステップの図">
       <defs>
         <marker id={markerId} markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-          <path d="M0 0 L7 3 L0 6 Z" fill="#8f4d32" />
+          <path d="M0 0 L7 3 L0 6 Z" fill="#7a5a28" />
         </marker>
       </defs>
       {boxes.map((x, index) => (
@@ -56,16 +56,16 @@ export function StepsDiagram({ points, markerId }: DiagramRenderProps): ReactEle
               y1={108}
               x2={boxes[index + 1] - 10}
               y2={108}
-              stroke="#8f4d32"
+              stroke="#7a5a28"
               strokeWidth="2"
               markerEnd={`url(#${markerId})`}
             />
           ) : null}
-          <circle cx={x + 80} cy={28} r={16} fill="#1a3144" />
+          <circle cx={x + 80} cy={28} r={16} fill="#0b132b" />
           <text x={x + 80} y={33} textAnchor="middle" fill="#fff" fontSize="14" fontWeight="700">
             {index + 1}
           </text>
-          <rect x={x} y={52} width={160} height={120} rx="16" fill="#fffcf8" stroke="#e4dacb" />
+          <rect x={x} y={52} width={160} height={120} rx="16" fill="#ffffff" stroke="#e4ddd0" />
           <Lines text={points[index]?.heading ?? ""} x={x + 80} y={112} size={8} />
         </g>
       ))}
@@ -76,16 +76,16 @@ export function StepsDiagram({ points, markerId }: DiagramRenderProps): ReactEle
 export function CompareDiagram({ points }: DiagramRenderProps): ReactElement {
   return (
     <svg viewBox="0 0 680 230" role="img" aria-label="左右を比べる図">
-      <rect x="16" y="16" width="300" height="140" rx="16" fill="#e4f0ed" stroke="#2c5c55" />
-      <rect x="364" y="16" width="300" height="140" rx="16" fill="#f6e6dc" stroke="#8f4d32" />
-      <circle cx="340" cy="86" r="28" fill="#1a3144" />
+      <rect x="16" y="16" width="300" height="140" rx="16" fill="#f3eee4" stroke="#1a2744" />
+      <rect x="364" y="16" width="300" height="140" rx="16" fill="#f4ebd8" stroke="#7a5a28" />
+      <circle cx="340" cy="86" r="28" fill="#0b132b" />
       <text x="340" y="91" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">
         比べる
       </text>
       <Lines text={points[0]?.heading ?? ""} x={166} y={86} size={9} />
       <Lines text={points[1]?.heading ?? ""} x={514} y={86} size={9} />
-      <rect x="16" y="168" width="648" height="48" rx="12" fill="#1a3144" />
-      <Lines text={points[2]?.heading ?? ""} x={340} y={192} size={16} fill="#faf7f2" />
+      <rect x="16" y="168" width="648" height="48" rx="12" fill="#0b132b" />
+      <Lines text={points[2]?.heading ?? ""} x={340} y={192} size={16} fill="#faf9f6" />
     </svg>
   );
 }
@@ -108,16 +108,16 @@ export function MandalaDiagram({ cells }: DiagramRenderProps): ReactElement {
               width="200"
               height="88"
               rx="14"
-              fill={center ? "#1a3144" : "#fffcf8"}
-              stroke={center ? "#8f4d32" : "#e4dacb"}
+              fill={center ? "#0b132b" : "#ffffff"}
+              stroke={center ? "#7a5a28" : "#e4ddd0"}
               strokeWidth={center ? 2.5 : 1}
             />
             {center ? (
-              <text x={x + 100} y={y + 20} textAnchor="middle" fill="#e7c7a1" fontSize="11" fontWeight="700">
+              <text x={x + 100} y={y + 20} textAnchor="middle" fill="#dfb974" fontSize="11" fontWeight="700">
                 目標
               </text>
             ) : null}
-            <Lines text={cell} x={x + 100} y={center ? y + 52 : y + 46} size={8} fill={center ? "#faf7f2" : "#1a3144"} />
+            <Lines text={cell} x={x + 100} y={center ? y + 52 : y + 46} size={8} fill={center ? "#faf9f6" : "#0b132b"} />
           </g>
         );
       })}
@@ -132,33 +132,33 @@ export function GuardDiagram({ points, markerId }: DiagramRenderProps): ReactEle
     <svg viewBox="0 0 680 236" role="img" aria-label="専用受付窓口と、自動遮断防壁（反撃なし・標準搭載（提供中））の図">
       <defs>
         <marker id={markerId} markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-          <path d="M0 0 L7 3 L0 6 Z" fill="#2c5c55" />
+          <path d="M0 0 L7 3 L0 6 Z" fill="#1a2744" />
         </marker>
       </defs>
-      <text x="340" y="16" textAnchor="middle" fill="#8f4d32" fontSize="13" fontWeight="700">
+      <text x="340" y="16" textAnchor="middle" fill="#7a5a28" fontSize="13" fontWeight="700">
         自動遮断防壁（反撃なし・標準搭載（提供中））
       </text>
-      <rect x="18" y="36" width="168" height="78" rx="14" fill="#fffcf8" stroke="#e4dacb" />
+      <rect x="18" y="36" width="168" height="78" rx="14" fill="#ffffff" stroke="#e4ddd0" />
       <Lines text={points[0]?.heading ?? "現場"} x={102} y={76} size={8} />
-      <line x1="190" y1="75" x2="228" y2="75" stroke="#2c5c55" strokeWidth="2" markerEnd={`url(#${markerId})`} />
-      <circle cx="340" cy="75" r="58" fill="#1a3144" />
-      <text x="340" y="71" textAnchor="middle" fill="#faf7f2" fontSize="13" fontWeight="700">
+      <line x1="190" y1="75" x2="228" y2="75" stroke="#1a2744" strokeWidth="2" markerEnd={`url(#${markerId})`} />
+      <circle cx="340" cy="75" r="58" fill="#0b132b" />
+      <text x="340" y="71" textAnchor="middle" fill="#faf9f6" fontSize="13" fontWeight="700">
         専用受付
       </text>
-      <text x="340" y="90" textAnchor="middle" fill="#e7c7a1" fontSize="11">
+      <text x="340" y="90" textAnchor="middle" fill="#dfb974" fontSize="11">
         窓口
       </text>
-      <line x1="402" y1="75" x2="470" y2="75" stroke="#2c5c55" strokeWidth="2" markerEnd={`url(#${markerId})`} />
-      <rect x="476" y="36" width="184" height="78" rx="14" fill="#e4f0ed" stroke="#2c5c55" />
+      <line x1="402" y1="75" x2="470" y2="75" stroke="#1a2744" strokeWidth="2" markerEnd={`url(#${markerId})`} />
+      <rect x="476" y="36" width="184" height="78" rx="14" fill="#f3eee4" stroke="#1a2744" />
       <Lines text={points[1]?.heading ?? "社内"} x={568} y={76} size={8} />
-      <rect x="196" y="128" width="288" height="32" rx="16" fill="#f6e6dc" stroke="#8f4d32" />
-      <text x="340" y="149" textAnchor="middle" fill="#8f4d32" fontSize="13" fontWeight="700">
+      <rect x="196" y="128" width="288" height="32" rx="16" fill="#f4ebd8" stroke="#7a5a28" />
+      <text x="340" y="149" textAnchor="middle" fill="#7a5a28" fontSize="13" fontWeight="700">
         窓口の社外通信は 0
       </text>
       {GUARD_CHIPS.map((chip, index) => (
         <g key={chip}>
-          <rect x={18 + index * 166} y={176} width="156" height="36" rx="10" fill="#fffcf8" stroke="#1a3144" />
-          <text x={96 + index * 166} y={199} textAnchor="middle" fill="#1a3144" fontSize="11" fontWeight="700">
+          <rect x={18 + index * 166} y={176} width="156" height="36" rx="10" fill="#ffffff" stroke="#0b132b" />
+          <text x={96 + index * 166} y={199} textAnchor="middle" fill="#0b132b" fontSize="11" fontWeight="700">
             {chip}
           </text>
         </g>

@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { CATCH, COMPANY, NAV, OPEN_FOR, PLACE, PRICE, STATUS, STATUS_LINE } from "../content";
 import type { PageId } from "../types";
+import { BrandMark } from "./BrandMark";
 import { VoiceFormLink } from "./VoiceFormLink";
 
 export function Layout({
@@ -52,7 +53,7 @@ export function Layout({
         <div className="wrap header-inner">
           <a className="logo" href="#/" aria-label="フカラボのホーム">
             <span className="logo-mark" aria-hidden="true">
-              深
+              <BrandMark variant="light" />
             </span>
             <span>
               <strong>フカラボ</strong>
@@ -94,7 +95,10 @@ export function Layout({
       <footer className="site-footer no-print">
         <div className="wrap footer-grid">
           <div>
-            <p className="footer-brand">フカラボ</p>
+            <p className="footer-brand">
+              <BrandMark variant="dark" className="footer-mark" />
+              フカラボ
+            </p>
             <p>
               {COMPANY}
               <br />
