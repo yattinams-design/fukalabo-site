@@ -1,6 +1,8 @@
 import { useEffect } from "react";
-import { ARTICLES, CATCH, MANDALA_BRIDGE, MANDALA_SCENES, OPEN_FOR, PILLARS, PRICE, SCOPE_LINE, STATUS } from "../content";
+import { ARTICLES, CATCH, FIRST_CONSULT, MANDALA_BRIDGE, MANDALA_SCENES, MENUS, OPEN_FOR, PILLARS, PRICE, PRICE_LEAD, SCOPE_LINE, STATUS } from "../content";
+import { LINE_ID } from "../contact";
 import { ConsultCta } from "../components/ConsultCta";
+import { LineConsultLink } from "../components/LineConsultLink";
 import { SafetyNote } from "../components/SafetyNote";
 import { AmssMcpIntro } from "../components/AmssMcpIntro";
 
@@ -13,12 +15,55 @@ export function Services({ scrollTo }: { scrollTo?: string }) {
   return (
     <div className="page">
       <header className="page-hero wrap">
-        <p className="eyebrow">四つの取り組みと、二つのビジョン</p>
+        <p className="eyebrow">三つの標準メニューと、二つのビジョン</p>
         <h1>事業内容</h1>
         <p className="lead">
-          「{CATCH}」。ご案内する取り組みは、定款に掲げる予定の事業です。料金は{PRICE}。会社は{STATUS}です。{OPEN_FOR}。
+          「{CATCH}」。ご案内する標準メニューは三つです。相談の入口は公式LINE（{LINE_ID}）で、{FIRST_CONSULT}です。料金は{PRICE}。会社は{STATUS}です。{OPEN_FOR}。
+        </p>
+        <p className="hero-actions">
+          <LineConsultLink className="btn btn-primary btn-large" testId="services-line" />
         </p>
       </header>
+
+      <section className="wrap menu-block" id="menu" data-testid="standard-menu">
+        <h2>標準メニュー</h2>
+        <p className="lead">
+          表記をそろえた三つの柱です。どれが合うかは、公式LINEの初回相談で一緒に考えます。
+        </p>
+        <div className="menu-list">
+          {MENUS.map((menu) => (
+            <article key={menu.id} id={menu.id} className="pillar menu-card">
+              <p className="index">{menu.index}</p>
+              <h3>{menu.title}</h3>
+              <p className="menu-audience">{menu.audience}</p>
+              <p className="pillar-lead">{menu.lead}</p>
+              {menu.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap price-block" id="price" data-testid="price-policy">
+        <h2>料金のご案内</h2>
+        <p className="price-line">{PRICE}</p>
+        <p>{PRICE_LEAD}</p>
+        <div className="price-tiers">
+          <article>
+            <h3>入口は、始めやすく</h3>
+            <p>
+              身近な業務のAI相談・体験は、まずは気軽に試せる入口です。初回相談は無料です。公式LINEから、いまの困りごとを書いてください。
+            </p>
+          </article>
+          <article>
+            <h3>導入と研修は、継続して支える</h3>
+            <p>
+              カスタム導入とやさしい研修は、対象の仕事の数、参加人数、回数、定着の度合いに合わせて個別にお見積もりします。必要な方には、任意の月額見守りサポートもあります。
+            </p>
+          </article>
+        </div>
+      </section>
 
       <section className="wrap vision-block" id="vision" data-testid="vision-section">
         <h2>フカラボが大切にしているビジョン</h2>
@@ -56,6 +101,7 @@ export function Services({ scrollTo }: { scrollTo?: string }) {
       </section>
 
       <div className="wrap pillar-list">
+        <h2>取り組みの詳細</h2>
         {PILLARS.map((pillar) => (
           <article key={pillar.id} id={pillar.id} className="pillar">
             <p className="index">{pillar.index}</p>

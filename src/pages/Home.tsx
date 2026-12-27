@@ -1,9 +1,10 @@
 import {
   CATCH,
   COMPANY,
+  FIRST_CONSULT,
   MANDALA_BRIDGE,
   MANDALA_SCENES,
-  PILLARS,
+  MENUS,
   PLACE,
   PRICE,
   RAKU9_LEAD,
@@ -15,8 +16,9 @@ import {
   WHY_NOW,
 } from "../content";
 import { ConsultCta } from "../components/ConsultCta";
+import { LineConsultLink } from "../components/LineConsultLink";
 import { VoiceFormLink } from "../components/VoiceFormLink";
-import { VOICE_FORM_ENABLED } from "../contact";
+import { LINE_ID, VOICE_FORM_ENABLED } from "../contact";
 import { SafetyNote } from "../components/SafetyNote";
 import { Voices } from "../components/Voices";
 import { WorkspaceIllust } from "../components/WorkspaceIllust";
@@ -42,19 +44,22 @@ export function Home() {
               {COMPANY}は、静岡県裾野市を拠点に、中小企業と現場の目線で AI の導入をお手伝いします。
             </p>
             <div className="hero-actions">
+              <LineConsultLink className="btn btn-primary btn-large" testId="hero-line">
+                公式LINEで相談する
+              </LineConsultLink>
               {VOICE_FORM_ENABLED ? (
-                <VoiceFormLink className="btn btn-primary btn-large" testId="hero-voice" />
+                <VoiceFormLink className="btn btn-navy" testId="hero-voice" />
               ) : (
-                <a className="btn btn-primary btn-large" href="#/contact" data-testid="hero-consult">
+                <a className="btn btn-navy" href="#/contact" data-testid="hero-consult">
                   相談する
                 </a>
               )}
               {VOICE_FORM_ENABLED ? (
-                <a className="btn btn-navy" href="#/contact" data-testid="hero-consult">
-                  相談する
+                <a className="btn btn-ghost" href="#/contact" data-testid="hero-consult">
+                  メールでのご相談
                 </a>
               ) : (
-                <a className="btn btn-navy" href="#/services">
+                <a className="btn btn-ghost" href="#/services">
                   事業内容を見る
                 </a>
               )}
@@ -67,12 +72,16 @@ export function Home() {
                 1枚資料を作ってみる
               </a>
             </div>
+            <p className="hero-consult-note">
+              {FIRST_CONSULT}。相談の入口は公式LINE（{LINE_ID}）です。
+            </p>
             <p className="lead">
               業務の整理から AI 分身の設計、安全な社内データ連携（Amss MCP × 自動遮断防壁（反撃なし））、文字の少ない 1 枚図解、そして小さい子どもから現場の大人までの基礎教育まで、同じ柱として伴走します。
             </p>
             <ul className="chips">
               <li>{OPEN_FOR}</li>
               <li>{PLACE}</li>
+              <li>{FIRST_CONSULT}</li>
               <li>料金は{PRICE}</li>
             </ul>
           </div>
@@ -115,7 +124,7 @@ export function Home() {
           <p className="eyebrow">事業の芯</p>
           <h2>事業内容</h2>
           <p className="lead">
-            「{CATCH}」。企業の現場支援と、小さい子どもからの基礎教育を、同じ伴走の形でお渡しします。
+            「{CATCH}」。ご案内する標準メニューは、次の三つです。企業の現場支援と、小さい子どもからの基礎教育も、同じ伴走の形でお渡しします。
           </p>
           <div className="vision-grid" id="vision" data-testid="vision-section">
             <article className="vision-card">
@@ -145,12 +154,13 @@ export function Home() {
           <p className="bridge-banner">
             {MANDALA_BRIDGE} 家庭での学びも、入社後の習得も、経営の方針も、紙の形は同じです。
           </p>
-          <div className="card-grid">
-            {PILLARS.map((pillar) => (
-              <a key={pillar.id} className="service-card" href={`#/services/${pillar.id}`}>
-                <p className="index">{pillar.index}</p>
-                <h3>{pillar.title}</h3>
-                <p>{pillar.lead}</p>
+          <div className="card-grid menu-grid">
+            {MENUS.map((menu) => (
+              <a key={menu.id} className="service-card" href={`#/services/${menu.id}`}>
+                <p className="index">{menu.index}</p>
+                <h3>{menu.title}</h3>
+                <p className="menu-audience">{menu.audience}</p>
+                <p>{menu.lead}</p>
               </a>
             ))}
           </div>

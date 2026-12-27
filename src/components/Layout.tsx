@@ -1,7 +1,9 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { CATCH, COMPANY, NAV, OPEN_FOR, PLACE, PRICE, STATUS, STATUS_LINE } from "../content";
+import { CATCH, COMPANY, FIRST_CONSULT, NAV, OPEN_FOR, PLACE, PRICE, STATUS, STATUS_LINE } from "../content";
+import { LINE_ID } from "../contact";
 import type { PageId } from "../types";
 import { BrandMark } from "./BrandMark";
+import { LineConsultLink } from "./LineConsultLink";
 import { VoiceFormLink } from "./VoiceFormLink";
 
 export function Layout({
@@ -75,9 +77,9 @@ export function Layout({
                 {item.label}
               </a>
             ))}
-            <a className="nav-cta" href="#/contact" data-testid="nav-consult">
+            <LineConsultLink className="nav-cta" testId="nav-consult">
               相談する
-            </a>
+            </LineConsultLink>
           </nav>
         </div>
       </header>
@@ -111,11 +113,15 @@ export function Layout({
           </div>
           <div>
             <p>料金は{PRICE}。</p>
+            <p>
+              {FIRST_CONSULT}。相談の入口は公式LINE（{LINE_ID}）です。
+            </p>
             <p>お客さまの声の欄は、掲載イメージ（サンプル）です。実在の発言ではありません。</p>
           </div>
           <div className="footer-links">
+            <LineConsultLink testId="footer-line">公式LINEで相談する</LineConsultLink>
             <VoiceFormLink testId="footer-voice" />
-            <a href="#/contact">相談する</a>
+            <a href="#/contact">メールでのご相談</a>
             {NAV.map((item) => (
               <a key={item.href} href={item.href}>
                 {item.label}

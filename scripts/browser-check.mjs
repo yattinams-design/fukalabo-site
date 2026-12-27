@@ -82,13 +82,15 @@ check("FAQ はタップで開く", (await evalJs("document.querySelectorAll('.fa
 
 // スマホのファーストビューに「ご意見・お問い合わせ」
 await open("#/", 412, 915, true);
-const fv = await evalJs("(() => { const voice = document.querySelector('[data-testid=hero-voice]'); const consult = document.querySelector('[data-testid=hero-consult]'); const vr = voice.getBoundingClientRect(); const cr = consult.getBoundingClientRect(); return { voiceBottom: Math.round(vr.bottom), consultBottom: Math.round(cr.bottom), vh: innerHeight, href: voice.getAttribute('href'), target: voice.getAttribute('target'), rel: voice.getAttribute('rel'), label: voice.textContent.trim() }; })()");
-check("スマホの最初の画面に「ご意見・お問い合わせ」が入る", fv.voiceBottom <= fv.vh && fv.label === "ご意見・お問い合わせ", JSON.stringify(fv));
+const fv = await evalJs("(() => { const line = document.querySelector('[data-testid=hero-line]'); const voice = document.querySelector('[data-testid=hero-voice]'); const consult = document.querySelector('[data-testid=hero-consult]'); const lr = line.getBoundingClientRect(); const vr = voice.getBoundingClientRect(); const cr = consult.getBoundingClientRect(); return { lineBottom: Math.round(lr.bottom), voiceBottom: Math.round(vr.bottom), consultBottom: Math.round(cr.bottom), vh: innerHeight, lineHref: line.getAttribute('href'), lineTarget: line.getAttribute('target'), lineRel: line.getAttribute('rel'), lineLabel: line.textContent.trim(), href: voice.getAttribute('href'), target: voice.getAttribute('target'), rel: voice.getAttribute('rel'), label: voice.textContent.trim(), note: document.body.innerText.includes('初回相談無料') }; })()");
+check("スマホの最初の画面に公式LINEの相談入口と「初回相談無料」が入る", fv.lineBottom <= fv.vh && fv.lineLabel === "公式LINEで相談する" && fv.note, JSON.stringify(fv));
+check("ホームの公式LINEは友だち追加 URL で、新しいタブ用の属性がある", fv.lineHref === "https://line.me/R/ti/p/@341vvwmg" && fv.lineTarget === "_blank" && fv.lineRel === "noopener noreferrer", JSON.stringify(fv));
 check("ホームのフォームリンクは書き込み専用 URL で、新しいタブ用の属性がある", fv.href === "https://amss-ai-room.amss-team.workers.dev/voice?from=fukalabo" && fv.target === "_blank" && fv.rel === "noopener noreferrer", JSON.stringify(fv));
 await evalJs("document.querySelector('[data-testid=hero-consult]').click()"); await sleep(900);
-const contact = await evalJs("(() => { const r = document.getElementById('contact').getBoundingClientRect(); const voice = document.querySelector('[data-testid=contact-voice-link]'); return { hash: location.hash, top: Math.round(r.top), vh: innerHeight, voiceHref: voice?.getAttribute('href'), voiceTarget: voice?.getAttribute('target'), voiceRel: voice?.getAttribute('rel') }; })()");
-check("「相談する」で窓口（お問い合わせ）へ移る", contact.hash === "#/contact" && contact.top < contact.vh, JSON.stringify(contact));
-check("窓口の主導線が書き込み専用フォーム", contact.voiceHref === "https://amss-ai-room.amss-team.workers.dev/voice?from=fukalabo" && contact.voiceTarget === "_blank" && contact.voiceRel === "noopener noreferrer", JSON.stringify(contact));
+const contact = await evalJs("(() => { const r = document.getElementById('contact').getBoundingClientRect(); const line = document.querySelector('[data-testid=contact-line-link]'); const voice = document.querySelector('[data-testid=contact-voice-link]'); return { hash: location.hash, top: Math.round(r.top), vh: innerHeight, lineHref: line?.getAttribute('href'), lineTarget: line?.getAttribute('target'), lineRel: line?.getAttribute('rel'), voiceHref: voice?.getAttribute('href'), voiceTarget: voice?.getAttribute('target'), voiceRel: voice?.getAttribute('rel') }; })()");
+check("「メールでのご相談」で窓口（お問い合わせ）へ移る", contact.hash === "#/contact" && contact.top < contact.vh, JSON.stringify(contact));
+check("窓口の相談入口が公式LINE", contact.lineHref === "https://line.me/R/ti/p/@341vvwmg" && contact.lineTarget === "_blank" && contact.lineRel === "noopener noreferrer", JSON.stringify(contact));
+check("窓口に書き込み専用フォームが残っている", contact.voiceHref === "https://amss-ai-room.amss-team.workers.dev/voice?from=fukalabo" && contact.voiceTarget === "_blank" && contact.voiceRel === "noopener noreferrer", JSON.stringify(contact));
 
 // 「消す」の確認
 await open("#/studio", 1280, 800, false);
