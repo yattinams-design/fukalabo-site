@@ -1,4 +1,5 @@
 import { PRICE } from "../content";
+import { LineConsultLink } from "./LineConsultLink";
 import { McpBeforeAfterIllust } from "./McpBeforeAfterIllust";
 
 /**
@@ -92,7 +93,7 @@ export function AmssMcpIntro() {
             30 分のお試し実演で、記録を 1 文字書き換えると検査で分かる様子を、目の前でご覧いただけます。料金は{PRICE}。
           </p>
           <div className="mcp-next-actions">
-            <a className="btn btn-navy mcp-btn" href="#/contact" data-testid="amss-mcp-contact">お問い合わせ・ご相談はこちら</a>
+            <LineConsultLink className="btn btn-navy mcp-btn" testId="amss-mcp-contact">公式LINEで相談する</LineConsultLink>
             <a className="btn btn-ghost mcp-btn" href="#/services/trial" data-testid="amss-mcp-trial">30分お試し実演について見る</a>
           </div>
         </div>

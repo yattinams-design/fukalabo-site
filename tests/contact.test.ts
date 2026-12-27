@@ -1,8 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildMailto, CONTACT_EMAIL, contactBody, contactSubject, copyText, COPY_FALLBACK, COPY_OK, VOICE_FORM_ENABLED, VOICE_FORM_LABEL, VOICE_FORM_URL } from "../src/contact";
+import { buildMailto, CONTACT_EMAIL, contactBody, contactSubject, copyText, COPY_FALLBACK, COPY_OK, LINE_ID, LINE_LABEL, LINE_URL, VOICE_FORM_ENABLED, VOICE_FORM_LABEL, VOICE_FORM_URL } from "../src/contact";
 
 const input = { name: "山田 & 花子", organization: "テスト株式会社", topic: "社内データ連携", message: "一行目\n二行目 <b>?a=b&c=d#e</b>" };
+
+test("公式LINEの ID・URL・表示名が定数で決まる", () => {
+  assert.equal(LINE_ID, "@341vvwmg");
+  assert.equal(LINE_URL, "https://line.me/R/ti/p/@341vvwmg");
+  assert.equal(LINE_LABEL, "公式LINEで相談する");
+});
 
 test("書き込み専用フォームの URL・表示名・表示 ON が定数で決まる", () => {
   assert.equal(VOICE_FORM_ENABLED, true);

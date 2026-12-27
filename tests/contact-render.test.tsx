@@ -22,15 +22,22 @@ test("お問い合わせ：正式窓口・メール作成ボタン・コピー�
   assert.ok(m![1].startsWith("mailto:yattinams@gmail.com?subject="));
 });
 
-test("お問い合わせ：フォームが主導線で、外部リンク属性が付いている", () => {
+test("お問い合わせ：公式LINEが相談の入口で、フォームとメールも残っている", () => {
   const html = renderToStaticMarkup(<Company />);
+  assert.ok(html.includes('data-testid="contact-line"'));
+  assert.ok(html.includes('data-testid="contact-line-link"'));
+  assert.ok(html.includes("公式LINEで相談する"));
+  assert.ok(html.includes("初回相談無料"));
+  assert.ok(html.includes("@341vvwmg"));
   assert.ok(html.includes('data-testid="contact-voice"'));
   assert.ok(html.includes('data-testid="contact-voice-link"'));
   assert.ok(html.includes("ご意見・お問い合わせ"));
   assert.ok(html.includes("メールでのご相談"));
+  const lineAt = html.indexOf('data-testid="contact-line-link"');
   const voiceAt = html.indexOf('data-testid="contact-voice-link"');
   const mailAt = html.indexOf('data-testid="open-mail"');
-  assert.ok(voiceAt >= 0 && mailAt > voiceAt);
+  assert.ok(lineAt >= 0 && voiceAt > lineAt && mailAt > voiceAt);
+  assert.ok(html.includes('href="https://line.me/R/ti/p/@341vvwmg"'));
   assert.ok(html.includes('href="https://amss-ai-room.amss-team.workers.dev/voice?from=fukalabo"'));
   assert.ok(html.includes('target="_blank"'));
   assert.ok(html.includes('rel="noopener noreferrer"'));

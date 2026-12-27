@@ -9,12 +9,16 @@ export const VOICE_FORM_ENABLED = true;
 export const VOICE_FORM_LABEL = "ご意見・お問い合わせ";
 export const VOICE_FORM_URL = "https://amss-ai-room.amss-team.workers.dev/voice?from=fukalabo";
 
+/** 公式LINE。相談の入口はこの1か所だけで決める。 */
+export const LINE_ID = "@341vvwmg";
+export const LINE_URL = "https://line.me/R/ti/p/@341vvwmg";
+export const LINE_LABEL = "公式LINEで相談する";
+
 export const CONTACT_TOPICS = [
-  "AI 分身・業務整理",
+  "身近な業務のAI相談・体験",
+  "AIアシスタントのカスタム導入・業務自動化",
+  "やさしいAI研修・定着サポート",
   "社内データ連携",
-  "1枚図解・勉強会",
-  "30分お試し実演",
-  "基礎教育・9マスの並走",
   "その他",
 ] as const;
 

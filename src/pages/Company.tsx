@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import { ARTICLES, CATCH, COMPANY, MANDALA_BRIDGE, PLACE, PRICE, STATUS, STATUS_LINE } from "../content";
-import { buildMailto, CONTACT_EMAIL, CONTACT_LIMITS, CONTACT_TOPICS, copyText, VOICE_FORM_ENABLED } from "../contact";
+import { ARTICLES, CATCH, COMPANY, FIRST_CONSULT, MANDALA_BRIDGE, PLACE, PRICE, STATUS, STATUS_LINE } from "../content";
+import { buildMailto, CONTACT_EMAIL, CONTACT_LIMITS, CONTACT_TOPICS, copyText, LINE_ID, VOICE_FORM_ENABLED } from "../contact";
+import { LineConsultLink } from "../components/LineConsultLink";
 import { VoiceFormLink } from "../components/VoiceFormLink";
 import { PRIVACY_PATH, TERMS_PATH } from "../legal";
 
@@ -47,6 +48,12 @@ export function Company() {
             <dd>{PRICE}</dd>
           </div>
           <div>
+            <dt>相談の入口</dt>
+            <dd>
+              公式LINE（{LINE_ID}）。{FIRST_CONSULT}です。
+            </dd>
+          </div>
+          <div>
             <dt>事業内容</dt>
             <dd>
               <ol>
@@ -62,12 +69,18 @@ export function Company() {
         </dl>
         <div className="contact" data-testid="contact" id="contact" tabIndex={-1}>
           <h2>お問い合わせ</h2>
+          <div className="contact-line" data-testid="contact-line">
+            <p>
+              相談の入口は公式LINE（{LINE_ID}）です。{FIRST_CONSULT}です。新しいタブで開きます。
+            </p>
+            <LineConsultLink className="btn btn-primary btn-large" testId="contact-line-link" />
+          </div>
           {VOICE_FORM_ENABLED ? (
             <div className="contact-voice" data-testid="contact-voice">
               <p>
                 ご意見・お問い合わせは、書き込み専用のフォームから送れます。名前は書かなくて大丈夫です。新しいタブで開きます。
               </p>
-              <VoiceFormLink className="btn btn-primary btn-large" testId="contact-voice-link" />
+              <VoiceFormLink className="btn btn-navy btn-large" testId="contact-voice-link" />
             </div>
           ) : null}
           <h3 className="contact-mail-heading">{VOICE_FORM_ENABLED ? "メールでのご相談" : "お問い合わせ"}</h3>

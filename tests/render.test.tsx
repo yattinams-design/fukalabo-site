@@ -18,10 +18,14 @@ test("#/contact は会社概要の窓口へ", () => {
   assert.deepEqual(parseHash("#/studio"), { page: "studio" });
 });
 
-test("ホーム：最初の主ボタンが「ご意見・お問い合わせ」、範囲の注記は1回", () => {
+test("ホーム：最初の主ボタンが公式LINE、初回相談無料、範囲の注記は1回", () => {
   const html = renderToStaticMarkup(<Home />);
   const first = html.indexOf('class="btn ');
-  assert.ok(html.slice(first, first + 240).includes("ご意見・お問い合わせ"));
+  assert.ok(html.slice(first, first + 280).includes("公式LINEで相談する"));
+  assert.ok(html.includes('data-testid="hero-line"'));
+  assert.ok(html.includes('href="https://line.me/R/ti/p/@341vvwmg"'));
+  assert.ok(html.includes("初回相談無料"));
+  assert.ok(html.includes("@341vvwmg"));
   assert.ok(html.includes('data-testid="hero-voice"'));
   assert.ok(html.includes('href="https://amss-ai-room.amss-team.workers.dev/voice?from=fukalabo"'));
   assert.ok(html.includes('target="_blank"'));
@@ -29,6 +33,9 @@ test("ホーム：最初の主ボタンが「ご意見・お問い合わせ」�
   assert.ok(html.indexOf('data-testid="hero-consult"') < html.indexOf('data-testid="safety-note"'));
   assert.equal(count(html, 'data-testid="safety-note"'), 1);
   assert.ok(count(html, 'href="#/contact"') >= 2);
+  assert.ok(html.includes("身近な業務のAI相談・体験"));
+  assert.ok(html.includes("AIアシスタントのカスタム導入・業務自動化"));
+  assert.ok(html.includes("少人数・地域事業者向けのやさしいAI研修・定着サポート"));
 });
 
 test("基礎知識：FAQ は閉じて始まり、注記は1回", () => {
@@ -41,7 +48,10 @@ test("基礎知識：FAQ は閉じて始まり、注記は1回", () => {
 });
 
 test("事業内容・会社概要にも相談の導線と窓口の目印", () => {
-  assert.ok(renderToStaticMarkup(<Services />).includes('href="#/contact"'));
+  const services = renderToStaticMarkup(<Services />);
+  assert.ok(services.includes('href="#/contact"'));
+  assert.ok(services.includes('href="https://line.me/R/ti/p/@341vvwmg"'));
+  assert.ok(services.includes("初回相談無料／ご予算と規模に合わせて個別にお見積もりします"));
   assert.ok(renderToStaticMarkup(<Company />).includes('id="contact"'));
 });
 
