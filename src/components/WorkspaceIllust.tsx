@@ -6,14 +6,14 @@
  * 内部の部屋の名前や入り方は描かない。
  */
 
-const NAVY = "#163044";
-const INK = "#1a3144";
+const NAVY = "#0b132b";
+const INK = "#0b132b";
 const SOFT = "#3e5366";
 const LINE = "#c9d3dd";
 const CARD = "#ffffff";
 const PALE = "#f4f7fa";
-const TEAL = "#2c5c55";
-const TEAL_BG = "#e4f0ed";
+const TEAL = "#1a2744";
+const TEAL_BG = "#f3eee4";
 const FONT = '"Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif';
 
 const ALT =
