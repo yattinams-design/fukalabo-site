@@ -55,6 +55,8 @@ test("ヘッダー：「相談する」と「会社案内」（ページ見出�
 test("フッターに書き込み専用フォームへのリンクがある", () => {
   const html = renderToStaticMarkup(<Layout page="home" hash="">x</Layout>);
   assert.ok(html.includes('data-testid="footer-voice"'));
+  assert.ok(html.includes('href="./privacy/"'));
+  assert.ok(html.includes('href="./terms/"'));
   assert.ok(html.includes('href="https://amss-ai-room.amss-team.workers.dev/voice?from=fukalabo"'));
   assert.ok(html.includes('target="_blank"'));
   assert.ok(html.includes('rel="noopener noreferrer"'));

@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { CATCH, COMPANY, NAV, OPEN_FOR, PLACE, PRICE, STATUS, STATUS_LINE } from "../content";
+import { PRIVACY_PATH, TERMS_PATH } from "../legal";
 import type { PageId } from "../types";
 import { BrandMark } from "./BrandMark";
 import { VoiceFormLink } from "./VoiceFormLink";
@@ -121,6 +122,12 @@ export function Layout({
                 {item.label}
               </a>
             ))}
+            <a href={PRIVACY_PATH} data-testid="footer-privacy">
+              プライバシーポリシー
+            </a>
+            <a href={TERMS_PATH} data-testid="footer-terms">
+              利用規約
+            </a>
             <a href="https://fukalabo-en-preview.pages.dev/" lang="en" hrefLang="en">
               English
             </a>

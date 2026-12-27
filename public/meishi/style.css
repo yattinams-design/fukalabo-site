@@ -43,6 +43,9 @@ dd a { color: var(--navy); font-weight: 600; text-decoration: underline; text-un
 .qr .hint { margin: 4px 0 0; }
 .nw { white-space: nowrap; }
 .foot { margin-top: 18px; padding: 12px 24px; background: var(--cream); color: var(--navy); font-size:16px; text-align:center; }
+.foot p { margin: 0; }
+.foot-legal { display:flex; flex-wrap:wrap; justify-content:center; gap: 4px 16px; margin-top: 4px; }
+.foot-legal a { color: var(--navy); display:inline-flex; align-items:center; min-height:48px; }
 @media (max-width: 520px) { .card { margin:0; border-radius:0; min-height:100vh; } }
 @media (max-width: 360px) { .name { font-size:34px; } .head, .who { padding-left:16px; padding-right:16px; }
   .biz, .contact, .qr { margin-left:16px; margin-right:16px; } .actions { padding-left:16px; padding-right:16px; } .hint { margin-left:16px; margin-right:16px; } }

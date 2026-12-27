@@ -30,7 +30,8 @@ const banned = [
 // 非公開の禁則語一覧：サイトのフォルダの外に置き、中身を本文・報告に写さない。
 // 承認済みの公式お問い合わせ窓口（この1件だけ）。検査の前に、この文字列だけを取り除いてから禁止語・非公開語・メールを探す。
 const APPROVED_CONTACT = "yattinams@gmail.com";
-const stripApproved = (text) => text.split(APPROVED_CONTACT).join(" ");
+const APPROVED_SUPPORT = "yasuhiro@tenki9.com";
+const stripApproved = (text) => text.split(APPROVED_CONTACT).join(" ").split(APPROVED_SUPPORT).join(" ");
 
 const PRIVATE_LIST = process.env.FUKALABO_PRIVATE_LIST ?? resolve(ROOT, "..", "fukalabo-private-kinsoku-list.txt");
 
@@ -125,7 +126,7 @@ if (existsSync(PRIVATE_LIST)) {
   process.exit(1);
 }
 
-const ALLOWED_URL = /^https?:\/\/(www\.w3\.org\/|react\.dev\/|fukalabo-preview\.pages\.dev\/|fukalabo-en-preview\.pages\.dev\/|amss-ai-room\.amss-team\.workers\.dev\/voice\?from=(fukalabo|web-amss)$|yattinams-design\.github\.io\/amss-games\/(?:raku-9masu\.html|shigoto-kengaku\.html|asaichi-otsuri\.html)?(?:#g-learn)?$|tenki9\.com\/|line\.me\/R\/ti\/p\/@341vvwmg$)/;
+const ALLOWED_URL = /^https?:\/\/(www\.w3\.org\/|react\.dev\/|fukalabo-preview\.pages\.dev\/|fukalabo-en-preview\.pages\.dev\/|amss-ai-room\.amss-team\.workers\.dev\/voice\?from=(fukalabo|web-amss)$|yattinams-design\.github\.io\/amss-games\/(?:raku-9masu\.html|shigoto-kengaku\.html|asaichi-otsuri\.html)?(?:#g-learn)?$|yattinams-design\.github\.io\/fukalabo-site\/|tenki9\.com\/|line\.me\/R\/ti\/p\/@341vvwmg$)/;
 
 for (const file of [...sourceFiles, ...distFiles]) {
   const isDist = file.startsWith(distDir);
@@ -146,11 +147,13 @@ for (const file of [...sourceFiles, ...distFiles]) {
     // 「mailto: リンク」のような説明文（後ろが英数字・記号でない）は対象外。
     for (const m of rawText.matchAll(/mailto:([^\s"'\`)>]*)/gi)) {
       const target = m[1];
-      if (target === "" || target.startsWith(APPROVED_CONTACT) || /^\$\{\w+\}/.test(target)) continue;
+      if (target === "" || target.startsWith(APPROVED_CONTACT) || target.startsWith(APPROVED_SUPPORT) || /^\$\{\w+\}/.test(target)) continue;
       hit(file, line, "承認されていない mailto: の宛先");
     }
     if (rawText.toLowerCase().includes(APPROVED_CONTACT) && !rawText.includes(APPROVED_CONTACT))
       hit(file, line, "公式窓口のメールアドレスの書き方（大文字小文字）が違います");
+    if (rawText.toLowerCase().includes(APPROVED_SUPPORT) && !rawText.includes(APPROVED_SUPPORT))
+      hit(file, line, "公式サポート窓口のメールアドレスの書き方（大文字小文字）が違います");
     for (const m of text.matchAll(/https?:\/\/[^\s"'<>)]+/g)) {
       if (!ALLOWED_URL.test(m[0])) hit(file, line, `外部 URL（${m[0].slice(0, 60)}）`);
     }
