@@ -62,12 +62,27 @@ test("フッターと会社概要から法務ページへ行ける", () => {
   assert.ok(company.includes(`href="${TERMS_PATH}"`));
 });
 
-test("電子名刺のホームページは公式 GitHub Pages を指す", () => {
+test("電子名刺のホームページは公式 GitHub Pages を指し、公式LINEは残る", () => {
   const official = "https://yattinams-design.github.io/fukalabo-site/";
+  const line = "https://line.me/R/ti/p/@341vvwmg";
   assert.ok(meishi.includes(official));
   assert.equal(meishi.includes("fukalabo-preview.pages.dev"), false);
+  assert.ok(meishi.includes(line));
+  assert.ok(meishi.includes("@341vvwmg"));
+  assert.ok(meishi.includes("公式LINEで相談する"));
   assert.ok(meishi.includes('href="../privacy/"'));
   assert.ok(meishi.includes('href="../terms/"'));
   assert.ok(vcf.includes(`URL:${official}`));
   assert.equal(vcf.includes("fukalabo-preview.pages.dev"), false);
+  assert.ok(vcf.includes(line));
+});
+
+test("法務ページは新しいブランドマークを使う", () => {
+  for (const html of pages) {
+    assert.ok(html.includes("../brand/logo-mark-light.svg"));
+    assert.equal(html.includes(">深<"), false);
+  }
+  const footer = renderToStaticMarkup(<Layout page="home" hash="">x</Layout>);
+  assert.ok(footer.includes("./brand/logo-mark-light.svg"));
+  assert.ok(footer.includes("./brand/logo-mark-dark.svg"));
 });

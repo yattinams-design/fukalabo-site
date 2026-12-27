@@ -5,8 +5,8 @@
  * 絵の言葉は、公開ページの本文にある言い方だけを使う。
  */
 
-const NAVY = "#163044";
-const INK = "#1a3144";
+const NAVY = "#0b132b";
+const INK = "#0b132b";
 const SOFT = "#3e5366";
 const LINE = "#c9bfae";
 const BEFORE_BG = "#f6f3ee";

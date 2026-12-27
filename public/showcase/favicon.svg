@@ -1,5 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="フカラボ">
-  <rect width="64" height="64" rx="16" fill="#1a3144"/>
-  <circle cx="32" cy="32" r="20" fill="none" stroke="#f3efe7" stroke-width="2"/>
-  <text x="32" y="39" text-anchor="middle" font-size="20" fill="#f3efe7" font-family="sans-serif">深</text>
+  <rect width="64" height="64" rx="14" fill="#0B132B"/>
+  <g transform="translate(2.8 2.3) scale(0.0571)" fill="#DFB974">
+    <polygon points="510,173 352,364 288,446 289,448 505,298 507,242 511,191"/>
+    <polygon points="514,173 513,191 519,298 735,448 735,444 683,377"/>
+    <polygon points="500,307 420,390 325,493 325,495 389,579 465,392 501,309"/>
+    <polygon points="524,308 523,309 588,463 632,572 636,578 700,493 573,357"/>
+    <polygon points="393,596 392,597 394,599 474,790 474,793 496,844 496,847 514,865 530,847 549,797 631,599 629,599 614,627 515,830 512,832 419,643"/>
+    <polygon points="164,504 288,483 288,527"/>
+    <polygon points="860,504 736,483 736,527"/>
+    <polygon points="288,457 288,471 305,655 397,745 492,842 493,841 386,584"/>
+    <polygon points="736,457 637,586 628,612 610,652 606,665 534,838 535,841 719,655 737,462"/>
+    <polygon points="401,565 393,584 512,778 631,583 623,565 512,648"/>
+    <polygon points="512,93 527,168 512,184 497,168"/>
+    <polygon points="512,848 528,866 513,934 496,866"/>
+  </g>
 </svg>
