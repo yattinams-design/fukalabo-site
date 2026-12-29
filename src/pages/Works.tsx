@@ -1,3 +1,4 @@
+import { VOICE_FORM_ENABLED, VOICE_FORM_URL } from "../contact";
 import { ConsultCta } from "../components/ConsultCta";
 import { RAKU9_LEAD, RAKU9_URL } from "../content";
 import { Tenki9Intro, TENKI9_LEAD } from "../components/Tenki9Intro";
@@ -65,6 +66,27 @@ const PUBLIC_WORKS: readonly Work[] = [
   },
 ];
 
+const FEATURED_WORKS = [
+  {
+    id: "harness-estimate",
+    title: "ハーネス設計・見積もりシステム",
+    text: "図面から見積もりまでを自動化します。",
+    note: "デモはお問い合わせからご案内します",
+  },
+  {
+    id: "interpreter",
+    title: "AI同時通訳アプリ",
+    text: "英語の会議をAIが通訳します。",
+    note: "デモはお問い合わせからご案内します",
+  },
+  {
+    id: "bath-cleaning",
+    title: "お風呂写真から掃除方法を返すLINEボット（準備中）",
+    text: "お風呂の写真を送ると、掃除方法を返すLINEのサービスです。",
+    note: "",
+  },
+] as const;
+
 export function Works() {
   return (
     <div className="page">
@@ -78,6 +100,19 @@ export function Works() {
           <a className="btn btn-navy" href="./showcase/" data-testid="works-showcase-link">目的から探す：実績・成果物のご案内</a>
         </p>
       </header>
+
+      <section className="wrap works-block" aria-labelledby="works-featured-title">
+        <h2 id="works-featured-title">おすすめのサービス</h2>
+        <div className="works-grid">
+          {FEATURED_WORKS.map((work) => (
+            <article key={work.id} className="works-card" data-testid={"works-" + work.id}>
+              <h3>{work.title}</h3>
+              <p>{work.text}</p>
+              {work.note ? <p className="works-note">{VOICE_FORM_ENABLED ? <a href={VOICE_FORM_URL} target="_blank" rel="noopener noreferrer">{work.note}</a> : work.note}</p> : null}
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section className="wrap works-block" aria-labelledby="works-public-title">
         <h2 id="works-public-title">どなたでもご覧いただけるもの</h2>

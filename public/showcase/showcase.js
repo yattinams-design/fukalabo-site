@@ -33,6 +33,7 @@
   // ---- モジュール ON/OFF（管理者設定の想定。確認用パネルは ?modules=1 のときだけ出す） ----
   var MODULES = [
     { id: "hero", label: "冒頭（フカラボとは）", on: true },
+    { id: "featured", label: "おすすめのサービス", on: true },
     { id: "facts", label: "ひと目でわかる数字", on: true },
     { id: "audience", label: "目的から探す（3つの場面）", on: true },
     { id: "demos", label: "いますぐご覧いただけるもの", on: true },
