@@ -108,7 +108,12 @@ export function Works() {
             <article key={work.id} className="works-card" data-testid={"works-" + work.id}>
               <h3>{work.title}</h3>
               <p>{work.text}</p>
-              {work.note ? <p className="works-note">{VOICE_FORM_ENABLED ? <a href={VOICE_FORM_URL} target="_blank" rel="noopener noreferrer">{work.note}</a> : work.note}</p> : null}
+              {work.id === "harness-estimate" ? (
+                <>
+                  <a className="btn works-btn works-btn-outline" href="https://harness-sample.apps.grok.bot" target="_blank" rel="noopener noreferrer">デモを開く（見本データ）</a>
+                  {VOICE_FORM_ENABLED ? <p className="works-note"><a href={VOICE_FORM_URL} target="_blank" rel="noopener noreferrer">お問い合わせ</a></p> : null}
+                </>
+              ) : work.note ? <p className="works-note">{VOICE_FORM_ENABLED ? <a href={VOICE_FORM_URL} target="_blank" rel="noopener noreferrer">{work.note}</a> : work.note}</p> : null}
             </article>
           ))}
         </div>
