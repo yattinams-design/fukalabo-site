@@ -1,7 +1,6 @@
 import { VOICE_FORM_ENABLED, VOICE_FORM_URL } from "../contact";
 import { ConsultCta } from "../components/ConsultCta";
 import { RAKU9_LEAD, RAKU9_URL } from "../content";
-import { Tenki9Intro, TENKI9_LEAD } from "../components/Tenki9Intro";
 
 /**
  * 「つくったもの」ページ（GB-633 改修版・公開前）
@@ -136,15 +135,6 @@ export function Works() {
 
       <section className="wrap works-block" aria-labelledby="works-dev-title">
         <h2 id="works-dev-title">開発を進めているもの</h2>
-        <article className="works-feature works-tenki9" id="tenki9" data-testid="works-tenki9">
-          <div>
-            <p className="index">業界の変化を、天気予報のようにひと目で</p>
-            <h3>Tenki9（テンキナイン）</h3>
-            <p>{TENKI9_LEAD}</p>
-            <p className="works-note"><span className="mcp-dev-label">MVP開発中</span></p>
-          </div>
-        </article>
-        <Tenki9Intro />
         <article className="works-feature" data-testid="works-workspace">
           <div>
             <p className="index">人と複数の AI が、同じ場所で働く</p>
