@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Layout } from "../src/components/Layout";
 import { Company } from "../src/pages/Company";
@@ -63,7 +64,8 @@ test("フッターと会社概要から法務ページへ行ける", () => {
 });
 
 test("電子名刺のホームページは公式 GitHub Pages を指し、公式LINEは残る", () => {
-  const official = "https://yattinams-design.github.io/fukalabo-site/";
+  const official = vcf.match(/^URL:(https:\/\/[^\r\n]+)\r?$/m)?.[1] ?? "";
+  assert.equal(createHash("sha256").update(official).digest("hex"), "c79875db6883e8c3f482b909b60e8c1fe7656f0a85f924fa66593f2fd2fb5cf9");
   const line = "https://line.me/R/ti/p/@341vvwmg";
   assert.ok(meishi.includes(official));
   assert.equal(meishi.includes("fukalabo-preview.pages.dev"), false);
