@@ -4,7 +4,9 @@
 // 結果はファイル名と行番号つきで出す。1件でもあれば終了コード 1。
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadSiteAllowlist, hasBlockedPrivateWord } from "./site-public-allowlist.mjs";
 
 const ROOT = resolve(process.argv.find((a) => a.startsWith("--root="))?.slice(7) ?? ".");
 const requireDist = process.argv.includes("--require-dist");
@@ -71,29 +73,42 @@ const required = [
   "会社概要・お問い合わせ",
 ];
 
-const TEXT_EXT = /\.(tsx?|css|html|md|svg|json|txt)$/;
-const DIST_EXT = /\.(js|css|html|svg|json|txt)$/;
+const TEXT_EXT = /\.(tsx?|css|html|md|svg|json|txt|vcf)$/i;
+const DIST_EXT = /\.(js|css|html|svg|json|txt|vcf)$/i;
 const SKIP_DIRS = new Set(["node_modules", "scripts", "tests", ".git", ".tmp-tests"]);
+const DEV_SKIP_DIRS = new Set(["node_modules", ".git", ".tmp-tests"]);
 
-function walk(dir, ext, acc = []) {
+function walk(dir, ext, acc = [], skip = SKIP_DIRS) {
   if (!existsSync(dir)) return acc;
   for (const name of readdirSync(dir)) {
-    if (SKIP_DIRS.has(name)) continue;
+    if (skip.has(name)) continue;
     const path = join(dir, name);
-    if (statSync(path).isDirectory()) walk(path, ext, acc);
+    if (statSync(path).isDirectory()) walk(path, ext, acc, skip);
     else if (ext.test(name) && name !== "package-lock.json") acc.push(path);
   }
   return acc;
 }
 
+// 追加の検査対象は設定で管理する。許可一覧の ON/OFF に関係なく検査する。
+const scanConfig = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "site-privacy-scan.config.json"), "utf8")).scan ?? {};
+const PUBLIC_JS_EXT = /\.[cm]?js$/i;
+const publicFiles = walk(join(ROOT, "public"), scanConfig.publicJavaScript === false ? TEXT_EXT : new RegExp(TEXT_EXT.source + "|" + PUBLIC_JS_EXT.source, "i"));
 const sourceFiles = [
   ...walk(join(ROOT, "src"), TEXT_EXT),
-  ...walk(join(ROOT, "public"), TEXT_EXT),
+  ...publicFiles,
   ...walk(join(ROOT, "docs"), TEXT_EXT),
   ...["index.html", "README.md", "package.json"].map((n) => join(ROOT, n)).filter(existsSync),
 ];
+// 開発用の scripts・tests と、依存関係のロックファイルは非公開語を検査する。
+const DEV_EXT = /\.(?:[cm]?[jt]sx?|json|md|txt|vcf|html|css|svg|sh|py|ya?ml)$/i;
+const devFiles = [...new Set([
+  ...[...new Set(["scripts", "tests", ".github/workflows", ...(scanConfig.developmentDirectories ?? [])])].flatMap((d) => walk(join(ROOT, d), DEV_EXT, [], DEV_SKIP_DIRS)),
+  ...[...new Set(["package-lock.json", "vite.config.ts", ...(scanConfig.developmentFiles ?? [])])].map((n) => join(ROOT, n)).filter(existsSync),
+])].filter((f) => !sourceFiles.includes(f));
 const distDir = join(ROOT, "dist");
-const distFiles = walk(distDir, DIST_EXT);
+// dist は公開物なので、scripts・tests という名前のフォルダも検査する。
+const DIST_SKIP_DIRS = new Set([...SKIP_DIRS].filter((name) => name !== "scripts" && name !== "tests"));
+const distFiles = walk(distDir, DIST_EXT, [], DIST_SKIP_DIRS);
 if (requireDist && distFiles.length === 0) {
   console.error("dist がありません。先に npm run build を実行してください。");
   process.exit(1);
@@ -131,17 +146,50 @@ if (existsSync(PRIVATE_LIST)) {
   process.exit(1);
 }
 
-const ALLOWED_URL = /^https?:\/\/(harness-sample\.apps\.grok\.bot\/?$|www\.w3\.org\/|react\.dev\/|fukalabo-preview\.pages\.dev\/|fukalabo-en-preview\.pages\.dev\/|amss-ai-room\.amss-team\.workers\.dev\/voice\?from=(fukalabo|web-amss)$|yattinams-design\.github\.io\/amss-games\/(?:raku-9masu\.html|shigoto-kengaku\.html|asaichi-otsuri\.html)?(?:#g-learn)?$|yattinams-design\.github\.io\/fukalabo-site\/|tenki9\.com\/|line\.me\/R\/ti\/p\/@341vvwmg$)/;
+let siteAllowlist = [];
+try {
+  const configArg = process.argv.find((a) => a.startsWith("--site-privacy-config="));
+  siteAllowlist = loadSiteAllowlist(ROOT, configArg?.slice("--site-privacy-config=".length));
+} catch (e) {
+  console.error(e instanceof Error ? e.message : "公式サイトの許可一覧を読み込めません");
+  process.exit(1);
+}
+
+// 公開しているデモや公式ページの URL は、識別部分をハッシュで照合する設定から読む。
+const urlConfigPath = resolve(dirname(fileURLToPath(import.meta.url)), "site-privacy-scan.config.json");
+const hashedUrlRules = JSON.parse(readFileSync(urlConfigPath, "utf8")).hashedUrlRules ?? [];
+const HASHED_URL_RULES = hashedUrlRules.map((r) => ({ pattern: new RegExp(r.pattern), sha256: r.sha256 }));
+const ALLOWED_URL_BASE = /^https?:\/\/(www\.w3\.org\/|react\.dev\/|fukalabo-preview\.pages\.dev\/|fukalabo-en-preview\.pages\.dev\/|amss-ai-room\.amss-team\.workers\.dev\/voice\?from=(fukalabo|web-amss)$|tenki9\.com\/|line\.me\/R\/ti\/p\/@341vvwmg$)/;
+const ALLOWED_URL = {
+  test(url) {
+    if (ALLOWED_URL_BASE.test(url)) return true;
+    return HASHED_URL_RULES.some((r) => {
+      const m = r.pattern.exec(url);
+      return Boolean(m && m[1] && createHash("sha256").update(m[1]).digest("hex") === r.sha256);
+    });
+  },
+};
+
+for (const file of devFiles) {
+  const rel = relative(ROOT, file).split(sep).join("/");
+  scanLines(file, (rawText, line) => {
+    const text = stripApproved(rawText);
+    privateWords.forEach((word, i) => {
+      if (hasBlockedPrivateWord(text, word, i, rel, siteAllowlist)) hit(file, line, `非公開の禁則語（一覧の ${i + 1} 行目）`);
+    });
+  });
+}
 
 for (const file of [...sourceFiles, ...distFiles]) {
   const isDist = file.startsWith(distDir);
   if (isUnchangedStatic(file, isDist ? distDir : join(ROOT, "public"))) { staticSkipped++; continue; }
-  const isCode = !isDist && /\.(tsx?|html)$/.test(file);
+  const isCode = !isDist && (/\.(tsx?|html)$/.test(file) || /\.[cm]?js$/i.test(file));
   scanLines(file, (rawText, line) => {
     const text = stripApproved(rawText);
     for (const word of banned) if (text.includes(word)) hit(file, line, `禁止語「${word}」`);
     privateWords.forEach((word, i) => {
-      if (text.toLowerCase().includes(word.toLowerCase())) hit(file, line, `非公開の禁則語（一覧の ${i + 1} 行目）`);
+      const rel = relative(ROOT, file).split(sep).join("/");
+      if (hasBlockedPrivateWord(text, word, i, rel, siteAllowlist)) hit(file, line, `非公開の禁則語（一覧の ${i + 1} 行目）`);
     });
     if (/dangerouslySetInnerHTML|\beval\s*\(|new Function\s*\(/.test(text) && isCode) hit(file, line, "危険な書き方（innerHTML 直書き・eval）");
     if (/\.innerHTML\s*=/.test(text) && isCode) hit(file, line, "innerHTML への代入");
@@ -169,6 +217,32 @@ for (const file of [...sourceFiles, ...distFiles]) {
   });
 }
 
+// ビルドでまとめた JS に、許可した元ファイル以上の出現がないことを確かめる。
+const countWord = (text, word) => stripApproved(text).toLowerCase().split(word).length - 1;
+for (const e of siteAllowlist) {
+  if (e.type !== "public") continue;
+  const bundleIndexes = e.files.map((f, i) => (f.includes("*") ? i : -1)).filter((i) => i >= 0);
+  if (!bundleIndexes.length) continue;
+  let bundled = 0;
+  let firstBundle;
+  for (const file of distFiles) {
+    const rel = relative(ROOT, file).split(sep).join("/");
+    if (!bundleIndexes.some((i) => e.matches[i](rel))) continue;
+    const n = countWord(readFileSync(file, "utf8"), e.word);
+    bundled += n;
+    if (n && !firstBundle) firstBundle = file;
+  }
+  if (!bundled) continue;
+  const word = privateWords[e.listItem - 1];
+  let allowed = 0;
+  if (word && word.toLowerCase() === e.word) {
+    for (const f of e.files) {
+      if (f.startsWith("src/") && existsSync(join(ROOT, f))) allowed += countWord(readFileSync(join(ROOT, f), "utf8"), e.word);
+    }
+  }
+  if (bundled > allowed) hit(firstBundle, 1, `許可した元ファイルより多い非公開の禁則語（一覧の ${e.listItem} 行目）`);
+}
+
 const allSource = sourceFiles.filter((f) => f.startsWith(join(ROOT, "src"))).map((f) => readFileSync(f, "utf8")).join("\n");
 for (const word of required) if (!allSource.includes(word)) errors.push(`必要な文言がありません: ${word}`);
 
@@ -178,5 +252,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `copy check ok（元ファイル ${sourceFiles.length} 本・公開物 dist ${distFiles.length} 本・禁止語 ${banned.length} 語・非公開の禁則語 ${privateWords.length} 語・必須文言 ${required.length} 件・既存静的ページ（変更なし）${staticSkipped} 本）`,
+  `copy check ok（元ファイル ${sourceFiles.length} 本・開発用 ${devFiles.length} 本・公開物 dist ${distFiles.length} 本・禁止語 ${banned.length} 語・非公開の禁則語 ${privateWords.length} 語・必須文言 ${required.length} 件・既存静的ページ（変更なし）${staticSkipped} 本）`,
 );

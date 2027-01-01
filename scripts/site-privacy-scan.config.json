@@ -1,0 +1,47 @@
+{
+  "enabled": true,
+  "site": "fukalabo-site",
+  "allowlistFile": "/workspace/amss-private/fukalabo-site-public-allowlist.json",
+  "allowedListItems": [
+    1,
+    2,
+    4,
+    15,
+    18,
+    21,
+    22
+  ],
+  "hashOnlyListItems": [
+    15
+  ],
+  "requiredMode": 384,
+  "hashedUrlRules": [
+    {
+      "id": "demo",
+      "pattern": "^https?:\\/\\/harness-sample\\.apps\\.([A-Za-z0-9-]+)\\.bot\\/?$",
+      "sha256": "add92b9cde2bdbf3daaf65a0db79e9b1a7fa428b71b4d6ce38c742eb6dca0c1c"
+    },
+    {
+      "id": "games",
+      "pattern": "^https?:\\/\\/([A-Za-z0-9-]+)\\.github\\.io\\/amss-games\\/(?:raku-9masu\\.html|shigoto-kengaku\\.html|asaichi-otsuri\\.html)?(?:#g-learn)?$",
+      "sha256": "598178ab79d4c4fd20c253eb2c52d4e6a95334732bced7ae754beb781cc73464"
+    },
+    {
+      "id": "official-site",
+      "pattern": "^https?:\\/\\/([A-Za-z0-9-]+)\\.github\\.io\\/fukalabo-site\\/",
+      "sha256": "598178ab79d4c4fd20c253eb2c52d4e6a95334732bced7ae754beb781cc73464"
+    }
+  ],
+  "scan": {
+    "developmentFiles": [
+      "package-lock.json",
+      "vite.config.ts"
+    ],
+    "developmentDirectories": [
+      "scripts",
+      "tests",
+      ".github/workflows"
+    ],
+    "publicJavaScript": true
+  }
+}
