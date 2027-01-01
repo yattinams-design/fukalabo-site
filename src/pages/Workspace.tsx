@@ -24,8 +24,9 @@ export function Workspace() {
 
       <section className="wrap ws-illust-section" aria-labelledby="ws-flow-title">
         <h2 id="ws-flow-title">ひと目でわかる流れ</h2>
-        <WorkspaceIllust />
-        <WorkspaceAiFde />
+        <WorkspaceIllust>
+          <WorkspaceAiFde />
+        </WorkspaceIllust>
       </section>
 
       <section className="wrap ws-steps" aria-labelledby="ws-steps-title">
