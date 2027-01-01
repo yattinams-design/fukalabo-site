@@ -1,4 +1,5 @@
 import { WorkspaceIllust } from "../components/WorkspaceIllust";
+import { WorkspaceAiFde } from "../components/AiFde";
 import { ConsultCta } from "../components/ConsultCta";
 import { GovernanceVision } from "../components/GovernanceVision";
 
@@ -23,7 +24,9 @@ export function Workspace() {
 
       <section className="wrap ws-illust-section" aria-labelledby="ws-flow-title">
         <h2 id="ws-flow-title">ひと目でわかる流れ</h2>
-        <WorkspaceIllust />
+        <WorkspaceIllust>
+          <WorkspaceAiFde />
+        </WorkspaceIllust>
       </section>
 
       <section className="wrap ws-steps" aria-labelledby="ws-steps-title">

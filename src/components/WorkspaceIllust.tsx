@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 /**
  * 「AI協働ワークスペース」イメージ絵（GB-633 改修版・公開前）
  * 人と複数の AI が同じ部屋で相談し、決まったことを依頼にして、一覧・状態ごとの並び・日程表で進め、
@@ -233,11 +234,12 @@ function Narrow() {
   );
 }
 
-export function WorkspaceIllust() {
+export function WorkspaceIllust({ children }: { children?: ReactNode }) {
   return (
     <figure className="ws-illust-figure" data-testid="ws-illust">
       <Wide />
       <Narrow />
+      {children}
       <figcaption className="ws-illust-caption">
         相談する → 依頼にする → 進める → 届ける。同じ部屋の会話が、そのまま仕事の進み具合になります。
       </figcaption>

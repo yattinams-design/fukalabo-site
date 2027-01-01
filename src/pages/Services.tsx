@@ -5,6 +5,7 @@ import { ConsultCta } from "../components/ConsultCta";
 import { LineConsultLink } from "../components/LineConsultLink";
 import { SafetyNote } from "../components/SafetyNote";
 import { AmssMcpIntro } from "../components/AmssMcpIntro";
+import { AiFdeDescription } from "../components/AiFde";
 
 export function Services({ scrollTo }: { scrollTo?: string }) {
   useEffect(() => {
@@ -158,6 +159,8 @@ export function Services({ scrollTo }: { scrollTo?: string }) {
           </div>
         </div>
       </section>
+
+      <AiFdeDescription />
 
       <AmssMcpIntro />
 
